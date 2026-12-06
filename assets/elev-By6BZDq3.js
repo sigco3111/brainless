@@ -1,0 +1,1 @@
+var e=`/brainless/assets/elev-8lrsoljb.bin`;export{e as default};
