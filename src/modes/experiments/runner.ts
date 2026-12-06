@@ -48,10 +48,10 @@ export interface BriefChoice { title: string; paper: string; options: { id: stri
  *   the others scale linearly and are approximate), sweeps d8-lamp-dim and d8-lamp-bright.
  */
 export const BRIEF_CHOICES: Partial<Record<string, BriefChoice>> = {
-  memory: { title: 'Where the start piece sits in the trap', paper: 'zone', options: [
-    { id: 'zone', name: 'The start zone (paper)', value: 0.52 }, { id: 'mouth', name: 'Near the mouth', value: 0.64 }] },
-  haste: { title: 'How bright the lamp is', paper: 'paper', options: [
-    { id: 'dim', name: 'About 3900 lux', value: 0.35 }, { id: 'paper', name: '6600 lux (paper)', value: 0.6 }, { id: 'bright', name: 'About 9900 lux', value: 0.9 }] },
+  memory: { title: '시작 조각이 함정 안에 놓이는 위치', paper: 'zone', options: [
+    { id: 'zone', name: '시작 구역 (논문)', value: 0.52 }, { id: 'mouth', name: '입구 근처', value: 0.64 }] },
+  haste: { title: '램프의 밝기', paper: 'paper', options: [
+    { id: 'dim', name: '약 3900럭스', value: 0.35 }, { id: 'paper', name: '6600럭스 (논문)', value: 0.6 }, { id: 'bright', name: '약 9900럭스', value: 0.9 }] },
 };
 
 export type Kind = 'first-contact' | 'maze' | 'tokyo' | 'highways' | LabKind;
@@ -408,11 +408,11 @@ export class LevelRun {
     if (!this.waitingFood) {
       // Player agency (docs/AGENCY.md): the food may go in early, from hour 2, while the pieces are still fusing.
       if (this.blocksPlaced.size >= MAZE.foodBlocks.length || this.look.sim.stepIndex >= this.foodStep) return true;
-      if (this.look.sim.stepIndex - this.startStep < MAZE_FOOD_FROM) { showToast('Too soon: the pieces have barely started to spread. The food can go in from hour 2.'); return true; }
+      if (this.look.sim.stepIndex - this.startStep < MAZE_FOOD_FROM) { showToast('너무 이릅니다. 조각들이 막 퍼지기 시작했습니다. 먹이는 2시간째부터 넣을 수 있습니다.'); return true; }
     }
     const best = this.nearestOpenBlock(p);
     if (best) this.placeBlock(best.id);
-    else showToast('Set the food block on one of the two glowing exits.');
+    else showToast('빛나는 두 출구 중 하나에 먹이 블록을 놓으세요.');
     return true;
   }
 
@@ -530,38 +530,38 @@ export class LevelRun {
     const look = this.look; const sim = look.sim;
     const steps = sim.stepIndex - this.startStep;
     const h = hours(look, steps);
-    const end = { label: 'End the run and see the results', run: endNow };
-    if (this.phase === 'judging' || this.phase === 'done') return { phase: 'MEASURING', line: isLab(this.kind) ? 'Reading every trial off the dish and scoring it the way the paper did.' : 'Reading the network off the dish and scoring it the way the paper did.' };
+    const end = { label: '실행을 끝내고 결과 보기', run: endNow };
+    if (this.phase === 'judging' || this.phase === 'done') return { phase: 'MEASURING', line: isLab(this.kind) ? '모든 시도를 접시에서 읽고 논문의 방식으로 점수를 매기는 중입니다.' : '접시에서 네트워크를 읽고 논문의 방식으로 점수를 매기는 중입니다.' };
     if (isLab(this.kind)) {
       const st = labStatus(this.kind, look.sim, look.run?.laneGroups ?? [], this.params, steps);
       const w = this.waitingHold;
-      if (w) return { phase: st.waitPhase ?? 'SET UP', line: st.waitLine ?? 'The clock waits for the setup.', action: { label: st.waitAction ?? 'Set it up as in the paper', run: () => this.releaseHold() } };
+      if (w) return { phase: st.waitPhase ?? '세팅', line: st.waitLine ?? '세팅이 끝날 때까지 시계는 기다립니다.', action: { label: st.waitAction ?? '논문처럼 세팅하기', run: () => this.releaseHold() } };
       if (this.kind === 'anticipate' && this.pulses) st.line = st.line.replace('{interval}', String(this.pulses.intervalMin));
       return { phase: st.phase, line: st.line, action: end };
     }
     switch (this.kind) {
       case 'first-contact': {
         const c = sim.tracker.colonies[0];
-        if (!this.watered) return { phase: 'SCLEROTIUM', line: 'A dry orange crust, not dead, waiting. Pick up the pipette and drip water on it. The clock waits for you.', action: { label: 'Pick up the pipette', run: () => selectTool('pipette') } };
-        if (c && c.state === ColonyState.SCLEROTIUM) return { phase: 'STILL DORMANT', line: 'The water missed the crust. Drag the pipette right across it.', action: { label: 'Pick up the pipette', run: () => selectTool('pipette') } };
-        if (c && c.state === ColonyState.REVIVING) return { phase: 'REVIVING', line: 'Water reached it. The crust is softening back into a moving plasmodium.', action: end };
+        if (!this.watered) return { phase: 'SCLEROTIUM', line: '마른 주황색 껍질, 죽지 않고 기다리는 중입니다. 피펫을 집어 물을 떨어뜨리세요. 시계는 기다립니다.', action: { label: '피펫 집기', run: () => selectTool('pipette') } };
+        if (c && c.state === ColonyState.SCLEROTIUM) return { phase: '아직 휴면 중', line: '물이 껍질을 빗나갔습니다. 피펫을 껍질 위로 쭉 끌어 주세요.', action: { label: '피펫 집기', run: () => selectTool('pipette') } };
+        if (c && c.state === ColonyState.REVIVING) return { phase: 'REVIVING', line: '물이 닿았습니다. 껍질이 부드러워지며 움직이는 원형질체로 돌아옵니다.', action: end };
         if (this.passStep !== null) return { phase: 'NETWORK', line: `All five oats joined at hour ${hours(look, this.passStep - this.startStep).toFixed(1)}. Now busy tubes thicken and idle ones fade.`, action: end };
-        if (this.oatsReached <= 1) return { phase: 'FORAGING', line: 'A fan-shaped front spreads over the agar. It smells food only once it is close.', action: end };
-        return { phase: 'LINKING FOOD', line: `${this.oatsReached} of 5 oats joined. Behind the front the sheet is breaking up into tubes.`, action: end };
+        if (this.oatsReached <= 1) return { phase: 'FORAGING', line: '부채꼴 선단이 한천 위로 퍼집니다. 가까이 와야 먹이 냄새를 맡습니다.', action: end };
+        return { phase: '먹이 연결 중', line: `${this.oatsReached} of 5 oats joined. Behind the front the sheet is breaking up into tubes.`, action: end };
       }
       case 'maze': {
-        if (this.waitingFood) return { phase: 'FOOD AT THE EXITS', line: `The maze is full. Pick up a food block with the tweezers and drop it on each glowing exit (${this.blocksPlaced.size} of 2 placed).`, action: { label: 'Place them as in the paper', run: () => this.placeAllBlocks() } };
+        if (this.waitingFood) return { phase: '출구의 먹이', line: `The maze is full. Pick up a food block with the tweezers and drop it on each glowing exit (${this.blocksPlaced.size} of 2 placed).`, action: { label: '논문처럼 놓기', run: () => this.placeAllBlocks() } };
         if (sim.stepIndex < this.foodStep) {
           const n = this.mazePieces();
           const pieces = n > 1 ? `${n} pieces still separate` : 'one organism now';
-          if (steps < MAZE_FOOD_FROM) return { phase: 'FILLING THE MAZE', line: `Hour ${h.toFixed(1)}. The pieces spread down every corridor and fuse into one organism.`, action: end };
-          return { phase: 'FILLING THE MAZE', line: `Hour ${h.toFixed(1)}, ${pieces}. You may put the food on the glowing exits now (${this.blocksPlaced.size} of 2), or wait as the paper did; the clock stops at hour 4.`, action: end };
+          if (steps < MAZE_FOOD_FROM) return { phase: '미로 채우는 중', line: `Hour ${h.toFixed(1)}. The pieces spread down every corridor and fuse into one organism.`, action: end };
+          return { phase: '미로 채우는 중', line: `Hour ${h.toFixed(1)}, ${pieces}. You may put the food on the glowing exits now (${this.blocksPlaced.size} of 2), or wait as the paper did; the clock stops at hour 4.`, action: end };
         }
         const ml = this.mazeLive;
         const hf = hours(look, sim.stepIndex - this.foodStep);
-        if (!ml) return { phase: 'FOOD IN', line: 'Both blocks are in. Tubes that carry the flow between them start to thicken.', action: end };
+        if (!ml) return { phase: '먹이 투입', line: '두 블록이 모두 들어갔습니다. 둘 사이에서 흐름을 나르는 관이 굵어지기 시작합니다.', action: end };
         const via = ml.route ? `through ${routeLabel(ml.route)}, ${ml.route.paperMm} mm in the paper (shortest ${ml.route.shortestMm})` : '';
-        if (this.mazePassStep !== null) return { phase: 'ONE TUBE', line: `Hour ${hf.toFixed(1)} after the food: one tube ${via}. The dead ends are gone.`, action: end };
+        if (this.mazePassStep !== null) return { phase: '관 하나', line: `Hour ${hf.toFixed(1)} after the food: one tube ${via}. The dead ends are gone.`, action: end };
         return { phase: 'PRUNING', line: `Hour ${hf.toFixed(1)} after the food. Dead ends ${Math.round(ml.retracted * 100)}% emptied; the tube between the blocks ${ml.connected && ml.route ? `runs ${via}` : 'has not joined them yet'}.`, action: end };
       }
       case 'tokyo':
@@ -618,7 +618,7 @@ export class LevelRun {
         if (this.snaps.length === 0) this.snaps.push({ step: -1, hrefs: {} });
         await this.snap();
         const kind = this.kind;
-        if (kind === 'haste') rec.lamp = this.chosen()?.name.toLowerCase() ?? '6600 lux, as in the paper';
+        if (kind === 'haste') rec.lamp = this.chosen()?.name.toLowerCase() ?? '6600럭스, 논문과 같게';
         rec.lab = {
           ...j.lab, panels: labPanels(j.lab.lanes, meta, live?.graph ?? null),
           tiles: labTiles(kind, meta, this.params, j.lab.lanes, this.snaps, this.startStep),

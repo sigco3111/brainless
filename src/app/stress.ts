@@ -78,9 +78,9 @@ export class AttackLog {
 export function line(a: Attack): string {
   const head = `${NAME[a.kind]} ${clock(a.t)}`;
   if (a.before === null) return `${head}: no reading before it yet`;
-  if (a.low === null) return `${head}: FT ${a.before <= 0 ? '0.00 (no loops)' : a.before.toFixed(2)}, measuring`;
+  if (a.low === null) return `${head}: FT ${a.before <= 0 ? '0.00 (순환 없음)' : a.before.toFixed(2)}, measuring`;
   // FT 0 is a real reading: a network without loops (a tree), where any single cut splits it.
-  const ft = (v: number): string => (v <= 0 ? '0.00 (no loops)' : v.toFixed(2));
+  const ft = (v: number): string => (v <= 0 ? '0.00 (순환 없음)' : v.toFixed(2));
   let s = `${head}: FT ${ft(a.before)} to ${ft(a.low)}`;
   if (a.rec !== null) s += `, recovered to ${a.rec.toFixed(2)} by ${clock(a.recT)}`;
   return s;

@@ -1,47 +1,166 @@
 {
   "id": "level5",
   "number": 5,
-  "title": "Memory Without a Brain",
-  "basedOn": "Reid, Latty, Dussutour and Beekman (2012), PNAS, the slime trail as an external spatial memory",
+  "title": "뇌 없는 기억",
+  "basedOn": "Reid, Latty, Dussutour, Beekman (2012), PNAS, 점액 흔적이라는 외부 공간 기억",
   "setup": {
     "kind": "scenario",
     "scenario": "qa/scenarios/d4-memory.json"
   },
-  "tools": ["pipette", "lightBox", "slimeView", "camera"],
+  "tools": [
+    "pipette",
+    "lightBox",
+    "slimeView",
+    "camera"
+  ],
   "overlays": [],
   "events": [
-    { "at": { "moment": "start" }, "action": "prompt", "text": "A U-shaped wall of clear film stands between the mold and its food, open on the wrong side. To get out, it has to back away from the food and go round." },
-    { "at": { "moment": "start" }, "action": "prompt", "text": "Half the dishes are fresh agar. The other half were coated beforehand with old slime, the film a plasmodium leaves behind wherever it has been." },
-    { "at": { "tick": 1500 }, "action": "prompt", "text": "Turn on the slime view. The mold avoids agar it has already slimed, so its own trail tells it where it has searched.", "tool": "slimeView" },
-    { "at": { "moment": "detectorPass" }, "action": "prompt", "text": "Count the escapes on each side. On coated agar every patch already smells explored, so the trail cannot help it." }
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "prompt",
+      "text": "투명 필름으로 된 U자 벽이 점균과 먹이 사이에 서 있고, 열린 쪽은 반대편입니다. 나가려면 먹이에서 물러나 돌아가야 합니다."
+    },
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "prompt",
+      "text": "접시의 절반은 새 한천입니다. 나머지 절반은 점균이 지나간 자리에 남기는 막, 즉 묵은 점액으로 미리 코팅했습니다."
+    },
+    {
+      "at": {
+        "tick": 1500
+      },
+      "action": "prompt",
+      "text": "점액 보기를 켜세요. 점균은 이미 점액을 남긴 한천을 피하므로, 자신의 흔적으로 어디를 탐색했는지 압니다.",
+      "tool": "slimeView"
+    },
+    {
+      "at": {
+        "moment": "detectorPass"
+      },
+      "action": "prompt",
+      "text": "양쪽에서 탈출한 수를 세어 보세요. 코팅된 한천에서는 모든 곳이 이미 탐색한 곳처럼 느껴져 흔적이 도움이 되지 않습니다."
+    }
   ],
   "success": {
-    "detectors": [{ "id": "physarum.d4", "mode": "final", "params": { "minRatio": 2 } }],
-    "description": "Traps on fresh agar and traps on slime-coated agar run side by side. The run passes when molds on fresh agar reach the food at least twice as often as molds on coated agar, within the budget."
+    "detectors": [
+      {
+        "id": "physarum.d4",
+        "mode": "final",
+        "params": {
+          "minRatio": 2
+        }
+      }
+    ],
+    "description": "새 한천의 함정과 점액 코팅 한천의 함정이 나란히 진행됩니다. 새 한천의 점균이 코팅된 한천의 점균보다 제한 시간 안에 먹이에 두 배 이상 자주 도달하면 통과입니다."
   },
   "medals": {
-    "bronze": { "label": "Remembers where it has been", "description": "Fresh agar molds escape at least twice as often as coated agar molds.", "all": [{ "metric": "pass", "op": "==", "value": true }] },
-    "silver": { "label": "Clear difference", "description": "Bronze, with at least 80% escaping on fresh agar and at most half on coated agar.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "memory.escapeFresh", "op": ">=", "value": 0.8 }, { "metric": "memory.escapeCoated", "op": "<=", "value": 0.5 }] },
-    "gold": { "label": "Matches Reid et al.", "description": "Close to the paper: at least 90% escaping on fresh agar and at most 40% on coated agar (the paper had 96% and 33%).", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "memory.escapeFresh", "op": ">=", "value": 0.9 }, { "metric": "memory.escapeCoated", "op": "<=", "value": 0.4 }] }
+    "bronze": {
+      "label": "어디 갔었는지 기억한다",
+      "description": "새 한천의 점균이 코팅 한천의 점균보다 두 배 이상 자주 탈출합니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        }
+      ]
+    },
+    "silver": {
+      "label": "뚜렷한 차이",
+      "description": "동메달 조건에 더해, 새 한천에서 80% 이상, 코팅 한천에서 절반 이하가 탈출합니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "memory.escapeFresh",
+          "op": ">=",
+          "value": 0.8
+        },
+        {
+          "metric": "memory.escapeCoated",
+          "op": "<=",
+          "value": 0.5
+        }
+      ]
+    },
+    "gold": {
+      "label": "Reid et al.과 일치",
+      "description": "논문에 가깝습니다: 새 한천 90% 이상, 코팅 한천 40% 이하가 탈출(논문은 96%와 33%).",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "memory.escapeFresh",
+          "op": ">=",
+          "value": 0.9
+        },
+        {
+          "metric": "memory.escapeCoated",
+          "op": "<=",
+          "value": 0.4
+        }
+      ]
+    }
   },
   "card": {
-    "title": "An external memory made of slime",
-    "setup": "Chris Reid, Tanya Latty, Audrey Dussutour and Madeleine Beekman placed a plasmodium in front of a U-shaped barrier cut from acetate film, 5.2 cm across the base with arms 3.5 cm long, with food on the far side of the U. To reach it, the mold had to back out of the trap and go round. They ran 24 molds on plain agar and 24 on agar that had been coated beforehand with the slime plasmodia leave behind as they crawl, and gave each one up to 120 hours, photographed every 5 minutes.",
-    "finding": "As it moves, the mold lays down a mat of non-living slime, and it avoids crossing slime that is already there. That trail works like a memory kept outside the body: it marks where the mold has already searched. On plain agar 23 of 24 molds (96%) found their way round the trap. On agar already covered in slime, which hides the mold's own trail, only 8 of 24 (33%) did, and the ones that made it took longer.",
-    "inGame": "The dish runs both conditions side by side: traps on fresh agar and traps on agar coated in old slime. You pass when molds on fresh agar escape at least twice as often as molds on coated agar. Turn on the slime view to see the trail that does the remembering. The trap is scaled to fit the dish; the paper's was larger.",
-    "agency": "Your call: where the start piece sits inside the trap. In the paper's start zone it has to back out of the trap's base; near its mouth even coated molds stumble out, so the memory matters less.",
+    "title": "점액으로 만든 외부 기억",
+    "setup": "Chris Reid, Tanya Latty, Audrey Dussutour, Madeleine Beekman은 아세테이트 필름으로 만든 U자 장벽(바닥 너비 5.2cm, 팔 길이 3.5cm) 앞에 원형질체를 놓고 U자 건너편에 먹이를 두었습니다. 닿으려면 점균이 함정에서 물러나 돌아가야 했습니다. 일반 한천에 24마리, 기어가며 남기는 점액으로 미리 코팅한 한천에 24마리를 두고 각각 최대 120시간을 주었으며 5분마다 사진을 찍었습니다.",
+    "finding": "점균은 움직이면서 살아 있지 않은 점액 막을 깔고, 이미 있는 점액은 건너지 않으려 합니다. 이 흔적은 몸 밖에 둔 기억처럼 이미 탐색한 곳을 표시합니다. 일반 한천에서는 24마리 중 23마리(96%)가 함정을 돌아 나갔습니다. 자신의 흔적을 가리는 점액이 이미 덮인 한천에서는 24마리 중 8마리(33%)만 나갔고, 나간 개체도 더 오래 걸렸습니다.",
+    "inGame": "접시에서는 두 조건이 나란히 진행됩니다: 새 한천의 함정과 묵은 점액으로 코팅된 한천의 함정입니다. 새 한천의 점균이 코팅 한천의 점균보다 두 배 이상 자주 탈출하면 통과입니다. 점액 보기를 켜면 기억 역할을 하는 흔적이 보입니다. 함정은 접시에 맞게 줄였고, 논문의 함정은 더 컸습니다.",
+    "agency": "선택: 시작 조각을 함정 안 어디에 두느냐입니다. 논문의 시작 구역에서는 함정 바닥에서 물러나 나와야 하고, 입구 가까이에서는 코팅된 점균도 비틀거리며 나가므로 기억의 역할이 줄어듭니다.",
     "numbers": [
-      { "label": "Trap size", "value": "base 5.2 cm, arms 3.5 cm", "approximate": false },
-      { "label": "Molds per condition", "value": "24", "approximate": false },
-      { "label": "Time allowed", "value": "120 hours", "approximate": false },
-      { "label": "Reached the food, plain agar", "value": "23 of 24 (96%)", "approximate": false },
-      { "label": "Reached the food, slime-coated agar", "value": "8 of 24 (33%)", "approximate": false }
+      {
+        "label": "함정 크기",
+        "value": "바닥 5.2cm, 팔 3.5cm",
+        "approximate": false
+      },
+      {
+        "label": "조건당 점균 수",
+        "value": "24",
+        "approximate": false
+      },
+      {
+        "label": "허용 시간",
+        "value": "120시간",
+        "approximate": false
+      },
+      {
+        "label": "먹이에 도달, 일반 한천",
+        "value": "24마리 중 23마리 (96%)",
+        "approximate": false
+      },
+      {
+        "label": "먹이에 도달, 점액 코팅 한천",
+        "value": "24마리 중 8마리 (33%)",
+        "approximate": false
+      }
     ],
     "citations": [
-      { "text": "Reid CR, Latty T, Dussutour A, Beekman M. Slime mold uses an externalized spatial \"memory\" to navigate in complex environments. Proc Natl Acad Sci USA 109(43):17490-17494 (2012).", "doi": "10.1073/pnas.1215037109" }
+      {
+        "text": "Reid CR, Latty T, Dussutour A, Beekman M. Slime mold uses an externalized spatial \"memory\" to navigate in complex environments. Proc Natl Acad Sci USA 109(43):17490-17494 (2012).",
+        "doi": "10.1073/pnas.1215037109"
+      }
     ],
     "illustration": "assets/art/cards/level5.jpg"
   },
-  "unlocks": ["slimeView", "nextLevel"],
-  "vo": { "brief": "L5-BRIEF", "matched": "L5-MATCHED", "beat": "L5-BEAT", "missed": "L5-MISSED" }
+  "unlocks": [
+    "slimeView",
+    "nextLevel"
+  ],
+  "vo": {
+    "brief": "L5-BRIEF",
+    "matched": "L5-MATCHED",
+    "beat": "L5-BEAT",
+    "missed": "L5-MISSED"
+  }
 }

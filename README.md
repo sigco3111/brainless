@@ -1,66 +1,39 @@
-# BRAINLESS
+# BRAINLESS (한글화 포크)
 
-![Status: v1.0](https://img.shields.io/badge/status-v1.0-2ea043)
+> 이 저장소는 [Samizdat-Publications/brainless](https://github.com/Samizdat-Publications/brainless)를 한국어로 옮긴 비공식 포크입니다. 원작의 저작자는 Stewart Gregerson / Samizdat Publications이며, 원문 README는 [README.en.md](README.en.md)에 그대로 남겨 두었습니다.
 
-*It has no brain. It just redesigned Tokyo's rail network.*
+**한국어판 플레이:** https://sigco3111.github.io/brainless/ (WebGPU를 지원하는 PC용 Chrome 또는 Edge 권장)
+**원작 플레이:** https://brainless.stewartgregerson.workers.dev
 
-BRAINLESS is a slime mold lab game for the web. You keep a living *Physarum polycephalum* in a petri dish on a night-time university lab bench, and you recreate the real experiments that made this brainless organism famous: it solves mazes, rebuilds the Tokyo rail network, remembers where it has been, balances its diet, learns to ignore a bitter bridge and anticipates a cold snap. Every result is checked against the published paper, and the results plate shows your run next to the real finding.
+*뇌가 없습니다. 그런데도 도쿄 철도망을 다시 설계했습니다.*
 
-![The slime mold growing from a small culture into a network of tubes between oat flakes](docs/media/hero.gif)
+BRAINLESS는 웹에서 즐기는 점균(粘菌) 실험실 게임입니다. 밤의 대학 실험대 위 페트리 접시에서 살아 있는 *Physarum polycephalum*(황색망사점균)을 키우며, 이 뇌 없는 생물을 유명하게 만든 실제 실험들을 재현합니다. 미로 풀기, 도쿄 철도망 재설계, 지나온 곳 기억하기, 식단 균형 맞추기, 쓴 다리 무시하는 법 배우기, 갑작스러운 추위 예측하기. 모든 결과는 발표된 논문과 대조되고, 결과 플레이트에는 내 기록이 실제 연구 결과 옆에 나란히 표시됩니다.
 
-**Play it:** https://brainless.stewartgregerson.workers.dev (Chrome or Edge with WebGPU)
+## 게임 구성
+- **실험:** 레벨 9개. 각각 실제 발표된 실험(Nakagaki 2000, Tero 2010, Reid 2012, Dussutour 2010, Boisseau 2016, Vogel and Dussutour 2016, Saigusa 2008, Latty and Beekman 2011)이며, 메달, 연구소장의 음성 메모, 내 결과와 논문을 비교한 저널 플레이트가 있습니다.
+- **지도 실험실:** 지구상의 어느 지역이든 고릅니다. 마을은 귀리 조각이 되고, 바다와 산은 빛이 되며, 점균이 키운 네트워크를 실제 도로와 비교해 점수를 매깁니다. 포스터나 3D 프린트용 릴리프로 내보낼 수 있습니다.
+- **점균을 이겨라:** 같은 마을들 위에 직접 네트워크를 그려 점균과 대결합니다.
+- **블롭:** 나만의 반려 점균. 이름을 지어 주고 먹입니다. 방문하지 않는 동안에도 살아가고, 방치하면 휴면 껍질(균핵)로 마르지만 죽지는 않으며, 물 한 방울로 깨어납니다. 돌아오면 자리를 비운 사이의 타임랩스를 보여 줍니다.
+- **샌드박스:** 모든 도구와 장난감 상자(레이저 포인터, 동전, 구슬, 설탕, 얼음, 스텐실, 관 속 흐름을 타는 식용 색소), 관 하나 속으로 들어가 세포질의 흐름을 보는 현미경, MP4/GIF 타임랩스 내보내기.
 
-**Landing page:** https://brainless-3g0.pages.dev
+## 한글화 범위와 알려진 한계
+- **번역한 것:** 메인 메뉴, 설정, 크레딧, HUD와 도구 설명, 실험 레벨 9개의 안내, 메달, 논문 요약, 결과 플레이트 문구, 지도 실험실 지역 설명, 블롭 화면, 로딩 문구.
+- **그대로 둔 것:** 논문 인용(저자, 학술지), 파일 이름, 코드 내부 키, 라이선스 표기, 일부 문장 조각(문장이 여러 조각으로 나뉘어 조립되는 일부 힌트 문구).
+- **미검증:** 이 게임은 WebGPU 전용이라 번역자의 환경(GPU 없는 헤드리스 브라우저)에서는 실제 플레이를 확인하지 못했습니다. 빌드와 타입 검사는 통과했고, WebGPU가 없을 때 나오는 안내 화면은 한국어로 확인할 수 있습니다. 게임 중 일부 화면에서 문구가 넘치거나 어색할 수 있습니다.
+- 단위 테스트 중 영어 문구를 직접 비교하는 일부 테스트(레벨 문구, 판정 문구 등)는 번역 후 실패합니다. 게임 로직 테스트는 통과합니다.
+- 캔버스로 그리는 플레이트와 포스터의 한글은 사용자의 기기 글꼴로 표시됩니다.
 
-Version 1.0.1, by Samizdat Publications.
-
-## What is in the game
-- **Experiments:** nine levels, each a real published experiment (Nakagaki 2000, Tero 2010, Reid 2012, Dussutour 2010, Boisseau 2016, Vogel and Dussutour 2016, Saigusa 2008, Latty and Beekman 2011), with medals, a voice memo from the lab director and a journal plate of your result against the paper's.
-- **Map Lab:** pick any region on Earth. Its towns become oat flakes, its sea and mountains become light, and the mold grows a network that is scored against the real roads. Export a poster or a 3D-printable relief.
-- **Beat the Mold:** draw your own network on the same towns and see who builds the better one.
-- **The Blob:** your own pet mold. Name it and feed it. It lives on between visits, dries into a dormant sclerotium if you neglect it (it never dies) and wakes with a drop of water. When you come back it shows a time-lapse of what it did while you were away.
-- **Sandbox:** every tool and a toy box (laser pointer, coins, beads, sugar, ice, stencils, food dye that rides the flow inside the tubes), a microscope that dives into one tube to watch the cytoplasm stream and reverse, and time-lapse export to MP4 or GIF.
-
-## What you need to play
-A recent Chrome or Edge on a computer with a graphics card that supports WebGPU (most from the last five years). The game simulates one to four million agents on the GPU. On a browser without WebGPU it shows a page that explains what to use instead.
-
-## Run it on this PC
-You need Node.js 22 or newer (already installed here). Open Windows PowerShell and run these one at a time.
-
-Install the parts (first time only, about a minute):
-```powershell
-cd "C:\Users\stewa\Documents\Claude\Brainless"; npm install
+## 직접 실행하기
+Node.js 22 이상이 필요합니다.
+```bash
+npm install
+npm run dev      # http://127.0.0.1:5199/ 에서 개발 빌드
+npm run build    # 릴리프 빌드 (dist/)
 ```
+GitHub Pages 배포본은 `npx vite build --base=/brainless/`로 만든 `dist/`를 `gh-pages` 브랜치에 올린 것입니다.
 
-Play the development build, then open http://127.0.0.1:5199/ in Chrome:
-```powershell
-cd "C:\Users\stewa\Documents\Claude\Brainless"; npm run dev
-```
-
-Build the release version and preview it exactly as it would be served, then open http://127.0.0.1:5198/ in Chrome:
-```powershell
-cd "C:\Users\stewa\Documents\Claude\Brainless"; npm run build; npm run preview
-```
-
-Stop either one with Ctrl+C in that PowerShell window.
-
-## Putting it online
-The game is live at https://brainless.stewartgregerson.workers.dev, served by Cloudflare Workers from the static release build (`deploy\wrangler.jsonc`). To publish a new version after a change:
-```powershell
-cd "C:\Users\stewa\Documents\Claude\Brainless"; npm run deploy
-```
-
-## How it was checked
-- **Science:** twelve detectors (D1 to D12) measure the network you can see in the dish, on five random seeds each, and four of five must show the published behavior (`npm run qa:sim`). Notes on every paper and number: `docs/SCIENCE_NOTES.md`.
-- **Looks and feel:** two blind critics judge the game from footage only, never the code: Gemini 4 Neon watches gameplay videos with sound, and a Claude reviewer looks at contact sheets. Every round is logged in `docs/CRITIC_LOG.md`.
-- **Code:** type checks, lint, about 500 unit tests and a rule against em and en dashes in any text people read.
-
-## Where things are
-- `PROGRESS.md`: where the build stands, with a checkpoint for every milestone.
-- `DECISIONS.md`: why things are the way they are.
-- `CHANGELOG.md`: what is in each version.
-- `ASSET_LEDGER.md`: every generated or downloaded asset with its source and licence; the in-game Credits page lists them too.
-- The making-of page (private): https://claude.ai/artifact/JPgL3bQvLR9gC5t44PPyMK
-
-## Credits
-Designed and directed by Stewart Gregerson. Built with Claude Opus 5.5, with Fable 5.2 consults and Sonnet 5.5 helpers. Voice, music and sound made with ElevenLabs; map data from GeoNames, Natural Earth and OpenStreetMap contributors (ODbL); full list in the game's Credits page.
+## 원작 정보와 크레딧
+- 원작: Samizdat Publications (Stewart Gregerson). 원본 저장소의 README는 코드가 MIT 라이선스라고 안내하지만 LICENSE 파일은 없습니다. 모든 에셋과 출처는 [ASSET_LEDGER.md](ASSET_LEDGER.md)에 있습니다.
+- 책상 램프(KaramellGlass), 커피 머그(The Lister), 비커(cesar.seidel)는 Sketchfab의 CC BY 4.0 모델이며, 지도 데이터는 GeoNames(CC BY 4.0), Natural Earth(퍼블릭 도메인), OpenStreetMap 기여자(ODbL 1.0)입니다. 글꼴 Literata와 IBM Plex Mono는 SIL OFL 1.1입니다.
+- 음성, 음악, 효과음은 원작자가 ElevenLabs로 만들었습니다.
+- 한글화는 원문 의미를 유지하되 문장을 자연스럽게 다듬었습니다. 오역이나 어색한 표현은 이슈로 알려 주세요.

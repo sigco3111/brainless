@@ -1,11 +1,17 @@
 {
   "id": "level4",
   "number": 4,
-  "title": "Highways",
-  "basedOn": "Adamatzky and colleagues, bio-evaluation of motorway networks (Adamatzky et al. 2013 and the per-country papers)",
+  "title": "고속도로",
+  "basedOn": "Adamatzky 외, 고속도로망의 생물학적 평가 (Adamatzky et al. 2013 및 국가별 논문)",
   "setup": {
     "kind": "highways",
-    "countries": ["uk", "usa", "germany", "italy", "spain"],
+    "countries": [
+      "uk",
+      "usa",
+      "germany",
+      "italy",
+      "spain"
+    ],
     "defaultCountry": "uk",
     "baseScenario": "qa/scenarios/d3-tokyo.json",
     "params": {
@@ -13,51 +19,228 @@
       "dishMm": 170,
       "oatRadius": 0.009,
       "capitalRadius": 0.014,
-      "inoculum": { "at": "capital", "radius": 0.02, "agents": 3000 },
+      "inoculum": {
+        "at": "capital",
+        "radius": 0.02,
+        "agents": 3000
+      },
       "light": 1,
-      "consolidate": { "mode": "tokyo", "gamma": 1.15, "i0": 0.2, "hubWeight": 1 }
+      "consolidate": {
+        "mode": "tokyo",
+        "gamma": 1.15,
+        "i0": 0.2,
+        "hubWeight": 1
+      }
     }
   },
-  "tools": ["tweezers", "pipette", "lightBox", "lightProjector", "networkOverlay", "camera"],
-  "overlays": ["realNetwork", "mst", "gabriel", "rng", "lightMask"],
+  "tools": [
+    "tweezers",
+    "pipette",
+    "lightBox",
+    "lightProjector",
+    "networkOverlay",
+    "camera"
+  ],
+  "overlays": [
+    "realNetwork",
+    "mst",
+    "gabriel",
+    "rng",
+    "lightMask"
+  ],
   "events": [
-    { "at": { "moment": "start" }, "action": "prompt", "text": "Pick a country. The agar is cut to its shape by light: everything outside the border is lit. Oats sit on the biggest cities; the mold starts in the capital." },
-    { "at": { "moment": "start" }, "action": "unlockOverlay", "overlay": "lightMask" },
-    { "at": { "moment": "detectorPass" }, "action": "prompt", "text": "Every city is on the network. Toggle the real motorways over it, then the minimum spanning tree, the Gabriel graph and the relative neighbourhood graph." },
-    { "at": { "moment": "results" }, "action": "unlockOverlay", "overlay": "realNetwork" }
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "prompt",
+      "text": "나라를 고르세요. 한천은 빛으로 그 나라 모양으로 잘리고 국경 밖은 모두 빛으로 비춰집니다. 귀리는 가장 큰 도시에 놓이고 점균은 수도에서 시작합니다."
+    },
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "unlockOverlay",
+      "overlay": "lightMask"
+    },
+    {
+      "at": {
+        "moment": "detectorPass"
+      },
+      "action": "prompt",
+      "text": "모든 도시가 네트워크에 있습니다. 실제 고속도로, 최소 신장 트리, 가브리엘 그래프, 상대 근접 그래프를 겹쳐 보세요."
+    },
+    {
+      "at": {
+        "moment": "results"
+      },
+      "action": "unlockOverlay",
+      "overlay": "realNetwork"
+    }
   ],
   "success": {
-    "detectors": [{ "id": "physarum.highways", "mode": "final", "params": { "bufferDish": 0.015, "maxWater": 0.01, "snapRadius": 0.012 } }],
-    "description": "The visible network joins every city, at most 1% of it lies on lit ground, and the similarity score to the real motorway network (buffer-overlap F1 at 0.015 dish units, about 2.6 dish mm) is reported with TL_MST, MD_MST and FT next to the real network's."
+    "detectors": [
+      {
+        "id": "physarum.highways",
+        "mode": "final",
+        "params": {
+          "bufferDish": 0.015,
+          "maxWater": 0.01,
+          "snapRadius": 0.012
+        }
+      }
+    ],
+    "description": "보이는 네트워크가 모든 도시를 잇고, 빛이 비친 땅 위에 놓인 부분이 1% 이하이며, 실제 고속도로망과의 유사도 점수(0.015 접시 단위, 접시 약 2.6mm의 버퍼 겹침 F1)가 TL_MST, MD_MST, FT와 함께 실제 네트워크 값 옆에 표시됩니다."
   },
   "refsFromMap": true,
   "medals": {
-    "bronze": { "label": "Road surveyor", "description": "Every city joined, nothing on lit ground, and at least half the mold's network overlaps the real motorways (F1 0.5 or more).", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "net.connected", "op": "==", "value": true }, { "metric": "similarity.f1", "op": ">=", "value": 0.5 }] },
-    "silver": { "label": "Beats the motorways on 2 of 3", "description": "Bronze, and better than the real network on two of: cheaper, shorter trips, tougher.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "similarity.f1", "op": ">=", "value": 0.5 }], "atLeast": { "n": 2, "of": [{ "metric": "net.tl", "op": "<", "value": "real.tl" }, { "metric": "net.md", "op": "<", "value": "real.md" }, { "metric": "net.ft", "op": ">", "value": "real.ft" }] } },
-    "gold": { "label": "Beats the motorways on all 3", "description": "Bronze, and cheaper, faster and tougher than the real network.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "similarity.f1", "op": ">=", "value": 0.5 }, { "metric": "net.tl", "op": "<", "value": "real.tl" }, { "metric": "net.md", "op": "<", "value": "real.md" }, { "metric": "net.ft", "op": ">", "value": "real.ft" }] }
+    "bronze": {
+      "label": "도로 측량사",
+      "description": "모든 도시를 잇고 빛이 비친 곳에는 아무것도 없으며, 점균 네트워크의 절반 이상이 실제 고속도로와 겹칩니다(F1 0.5 이상).",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "net.connected",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "similarity.f1",
+          "op": ">=",
+          "value": 0.5
+        }
+      ]
+    },
+    "silver": {
+      "label": "3개 중 2개에서 고속도로 능가",
+      "description": "동메달 조건에 더해, 더 저렴함·더 짧은 이동·더 튼튼함 중 둘에서 실제 네트워크보다 낫습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "similarity.f1",
+          "op": ">=",
+          "value": 0.5
+        }
+      ],
+      "atLeast": {
+        "n": 2,
+        "of": [
+          {
+            "metric": "net.tl",
+            "op": "<",
+            "value": "real.tl"
+          },
+          {
+            "metric": "net.md",
+            "op": "<",
+            "value": "real.md"
+          },
+          {
+            "metric": "net.ft",
+            "op": ">",
+            "value": "real.ft"
+          }
+        ]
+      }
+    },
+    "gold": {
+      "label": "3개 모두에서 고속도로 능가",
+      "description": "동메달 조건에 더해, 실제 네트워크보다 저렴하고 빠르고 튼튼합니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "similarity.f1",
+          "op": ">=",
+          "value": 0.5
+        },
+        {
+          "metric": "net.tl",
+          "op": "<",
+          "value": "real.tl"
+        },
+        {
+          "metric": "net.md",
+          "op": "<",
+          "value": "real.md"
+        },
+        {
+          "metric": "net.ft",
+          "op": ">",
+          "value": "real.ft"
+        }
+      ]
+    }
   },
   "card": {
-    "title": "Bio-evaluation of motorway networks",
-    "setup": "Andrew Adamatzky and colleagues cut agar into the shapes of countries and regions, fourteen in all, and laid it in square dishes 12 or 22 cm across. Oat flakes marked the most populated urban areas (10 for the UK, 11 for Italy, 20 for the USA, 21 for Germany, 23 for Spain and Portugal together). The plasmodium always started in the capital, and the dishes sat in the dark at 22 to 25 C, scanned every 12 or 24 hours.",
-    "finding": "In every region the mold's tubes matched the real motorways at least in part, but never exactly. The team turned each run into a graph of which cities the mold linked, and compared it with a graph of which cities the motorways link, using measures such as path lengths, loops and diameter. The closest overall matches were Belgium, Canada and China. Their conclusion was not that engineers copy slime molds, but that the shape of a country and where its people live go a long way toward deciding its roads.",
-    "inGame": "Pick a country and let it grow from the capital. You are scored on how much of the mold's network overlaps the real motorways, and on cost, trip length and fault tolerance against the real network. Those three measures come from Tero et al. 2010 (level 3); Adamatzky's papers used other graph measures. Our maps use a denser set of cities than the papers did.",
-    "agency": "Your call: two strokes of light with the projector, to close a mountain pass or keep the mold off a coast, as Adamatzky lit regions for each country; or leave the land as it is.",
+    "title": "고속도로망의 생물학적 평가",
+    "setup": "Andrew Adamatzky 연구팀은 한천을 나라와 지역 모양으로 잘라 모두 열네 곳을 만들고 12cm 또는 22cm 정사각 접시에 놓았습니다. 귀리 조각은 인구가 가장 많은 도시 지역을 표시했습니다(영국 10, 이탈리아 11, 미국 20, 독일 21, 스페인과 포르투갈 합쳐 23). 원형질체는 항상 수도에서 시작했고, 접시는 22~25도의 어둠 속에 두고 12시간 또는 24시간마다 스캔했습니다.",
+    "finding": "모든 지역에서 점균의 관은 실제 고속도로와 적어도 일부 일치했지만 완전히 같지는 않았습니다. 연구팀은 각 실험을 점균이 이은 도시들의 그래프로 바꾸고, 고속도로가 잇는 도시들의 그래프와 경로 길이, 순환, 지름 등으로 비교했습니다. 전체적으로 가장 가까웠던 곳은 벨기에, 캐나다, 중국이었습니다. 결론은 기술자들이 점균을 따라 한다는 것이 아니라, 나라의 모양과 사람들이 사는 곳이 도로를 정하는 데 큰 몫을 한다는 것이었습니다.",
+    "inGame": "나라를 고르고 수도에서 자라게 하세요. 점균 네트워크가 실제 고속도로와 얼마나 겹치는지, 그리고 비용, 이동 거리, 고장 내성이 실제 네트워크와 비교해 어떤지로 점수가 매겨집니다. 이 세 가지 지표는 Tero et al. 2010(레벨 3)에서 왔고, Adamatzky의 논문은 다른 그래프 지표를 썼습니다. 이 게임의 지도는 논문보다 촘촘한 도시 집합을 씁니다.",
+    "agency": "선택: 프로젝터로 빛 두 획을 그어 산길을 막거나 점균이 해안에 가지 못하게 할 수 있습니다. Adamatzky가 나라마다 지역을 비춘 것과 같습니다. 땅을 그대로 두어도 됩니다.",
     "numbers": [
-      { "label": "Regions studied", "value": "14", "approximate": false },
-      { "label": "Urban areas per region in the papers", "value": "UK 10, Italy 11, USA 20, Germany 21, Iberia 23", "approximate": false },
-      { "label": "Dish sizes", "value": "120 by 120 mm or 220 by 220 mm", "approximate": false },
-      { "label": "Incubation temperature", "value": "22 to 25 C, in darkness", "approximate": false }
+      {
+        "label": "연구된 지역",
+        "value": "14",
+        "approximate": false
+      },
+      {
+        "label": "논문에서 지역별 도시 지역 수",
+        "value": "영국 10, 이탈리아 11, 미국 20, 독일 21, 이베리아 23",
+        "approximate": false
+      },
+      {
+        "label": "접시 크기",
+        "value": "120 x 120mm 또는 220 x 220mm",
+        "approximate": false
+      },
+      {
+        "label": "배양 온도",
+        "value": "22~25도, 어둠 속",
+        "approximate": false
+      }
     ],
     "citations": [
-      { "text": "Adamatzky A, Akl S, Alonso-Sanz R, van Dessel W, Ibrahim Z, Ilachinski A, Jones J, Kayem AVDM, Martinez GJ, de Oliveira P, Prokopenko M, Schubert T, Sloot P, Strano E, Yang X-S. Are motorways rational from slime mould's point of view? Int J Parallel, Emergent and Distributed Systems 28(3):230-248 (2013)." },
-      { "text": "Adamatzky A, Jones J. Road planning with slime mould: if Physarum built motorways it would route M6/M74 through Newcastle. Int J Bifurcation and Chaos 20:3065-3084 (2010)." },
-      { "text": "Adamatzky A, Alonso-Sanz R. Rebuilding Iberian motorways with slime mould. BioSystems 105:89-100 (2011)." },
-      { "text": "Adamatzky A, Ilachinski A. Slimy interstates: slime mould imitates the USA interstates system. Complex Systems (2012)." },
-      { "text": "Adamatzky A, Schubert T. Schlauschleimer in Reichsautobahnen: slime mould imitates motorway network in Germany. Kybernetes (2012)." },
-      { "text": "Strano E, Adamatzky A, Jones J. Vie Physarale: evaluation of Roman roads with slime mould. Int J Nanotechnology and Molecular Computation (2011)." }
+      {
+        "text": "Adamatzky A, Akl S, Alonso-Sanz R, van Dessel W, Ibrahim Z, Ilachinski A, Jones J, Kayem AVDM, Martinez GJ, de Oliveira P, Prokopenko M, Schubert T, Sloot P, Strano E, Yang X-S. Are motorways rational from slime mould's point of view? Int J Parallel, Emergent and Distributed Systems 28(3):230-248 (2013)."
+      },
+      {
+        "text": "Adamatzky A, Jones J. Road planning with slime mould: if Physarum built motorways it would route M6/M74 through Newcastle. Int J Bifurcation and Chaos 20:3065-3084 (2010)."
+      },
+      {
+        "text": "Adamatzky A, Alonso-Sanz R. Rebuilding Iberian motorways with slime mould. BioSystems 105:89-100 (2011)."
+      },
+      {
+        "text": "Adamatzky A, Ilachinski A. Slimy interstates: slime mould imitates the USA interstates system. Complex Systems (2012)."
+      },
+      {
+        "text": "Adamatzky A, Schubert T. Schlauschleimer in Reichsautobahnen: slime mould imitates motorway network in Germany. Kybernetes (2012)."
+      },
+      {
+        "text": "Strano E, Adamatzky A, Jones J. Vie Physarale: evaluation of Roman roads with slime mould. Int J Nanotechnology and Molecular Computation (2011)."
+      }
     ],
     "illustration": "assets/art/cards/level4.jpg"
   },
-  "unlocks": ["mapLab", "nextLevel"],
-  "vo": { "brief": "L4-BRIEF", "matched": "L4-MATCHED", "beat": "L4-BEAT", "missed": "L4-MISSED" }
+  "unlocks": [
+    "mapLab",
+    "nextLevel"
+  ],
+  "vo": {
+    "brief": "L4-BRIEF",
+    "matched": "L4-MATCHED",
+    "beat": "L4-BEAT",
+    "missed": "L4-MISSED"
+  }
 }

@@ -16,26 +16,26 @@ export function NoGpu() {
       <div class="bl-nogpu">
         <PaperCard index class="bl-nogpu-card">
           <Tape x="44%" y="-0.7rem" angle={-3} />
-          <div class="bl-ld-kicker"><Label>Lab notebook: a note on the door</Label><Stamp ink angle={-7}>Needs WebGPU</Stamp></div>
+          <div class="bl-ld-kicker"><Label>연구 노트: 문에 붙은 쪽지</Label><Stamp ink angle={-7}>WebGPU 필요</Stamp></div>
           <h1>BRAINLESS</h1>
-          <h2>This browser cannot grow the slime mold.</h2>
-          <p>BRAINLESS simulates millions of tiny pieces of a living cell on your graphics card, using a web feature called WebGPU. This browser, or this device, does not offer it, so the dish cannot be set up here.</p>
+          <h2>이 브라우저에서는 점균을 키울 수 없습니다.</h2>
+          <p>BRAINLESS는 WebGPU라는 웹 기능을 이용해 살아 있는 세포의 수백만 조각을 그래픽 카드에서 시뮬레이션합니다. 이 브라우저나 기기는 WebGPU를 지원하지 않아 여기서는 접시를 준비할 수 없습니다.</p>
           <ul class="bl-nogpu-list">
-            <li><b>Chrome or Edge</b><span>version 113 or newer, on Windows, macOS or ChromeOS</span></li>
-            <li><b>Chrome on Android</b><span>version 121 or newer, on most recent phones</span></li>
-            <li><b>Safari</b><span>version 26 or newer, on macOS, iPhone and iPad</span></li>
-            <li><b>Firefox</b><span>version 141 or newer, on Windows</span></li>
+            <li><b>Chrome 또는 Edge</b><span>버전 113 이상, Windows, macOS, ChromeOS</span></li>
+            <li><b>Android의 Chrome</b><span>버전 121 이상, 대부분의 최신 휴대폰</span></li>
+            <li><b>Safari</b><span>버전 26 이상, macOS, iPhone, iPad</span></li>
+            <li><b>Firefox</b><span>버전 141 이상, Windows</span></li>
           </ul>
-          <p>If you are already on one of these, the graphics driver may be blocked or out of date: updating it, or turning on hardware acceleration in the browser settings, usually fixes it.</p>
-          <p class="bl-nogpu-foot">A desktop or laptop with a dedicated graphics card gives the best dish.</p>
+          <p>이미 위 브라우저를 쓰고 있다면 그래픽 드라이버가 차단되었거나 오래되었을 수 있습니다. 드라이버를 업데이트하거나 브라우저 설정에서 하드웨어 가속을 켜면 대개 해결됩니다.</p>
+          <p class="bl-nogpu-foot">전용 그래픽 카드가 있는 데스크톱이나 노트북에서 접시가 가장 잘 보입니다.</p>
         </PaperCard>
         <div class="bl-nogpu-media">
           <div class="bl-nogpu-frame" data-slot="trailer">
             {TRAILER
               ? <video src={TRAILER} poster={POSTER} controls muted playsInline preload="metadata" />
-              : <img src={POSTER} alt="A yellow slime mold network spread across agar in a petri dish, from the game." />}
+              : <img src={POSTER} alt="게임 속 한천 위에 퍼진 노란 점균 네트워크." />}
           </div>
-          <div class="bl-nogpu-cap">{TRAILER ? 'The trailer, captured in the game.' : 'A frame from the game: the culture after a night on the bench.'}</div>
+          <div class="bl-nogpu-cap">{TRAILER ? '게임 화면으로 만든 트레일러.' : '게임의 한 장면: 실험대에서 하룻밤을 보낸 배양체.'}</div>
         </div>
       </div>
     </div>

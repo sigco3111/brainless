@@ -81,7 +81,7 @@ export function canRecordMp4(): Promise<boolean> {
 }
 
 const MODE_LABEL: Partial<Record<string, [string, string]>> = {
-  sandbox: ['Sandbox', 'sandbox'], mapgrow: ['Map Lab', 'maplab'], experiment: ['Experiment', 'experiment'], blob: ['The Blob', 'blob'], beat: ['Beat the Mold', 'beat'],
+  sandbox: ['Sandbox', 'sandbox'], mapgrow: ['지도 실험실', 'maplab'], experiment: ['Experiment', 'experiment'], blob: ['블롭', 'blob'], beat: ['점균을 이겨라', 'beat'],
 };
 
 let lastUrl = '';
@@ -161,7 +161,7 @@ async function drive(l: Look, n: number): Promise<void> {
 function onNextRender(l: Look, capture: () => Promise<void>): Promise<void> {
   return new Promise<void>((resolve, reject) => {
     let done = false;
-    const timer = window.setTimeout(() => { if (done) return; done = true; l.renderListeners.delete(cb); reject(new Error('The dish stopped drawing, so the time-lapse stopped.')); }, 8000);
+    const timer = window.setTimeout(() => { if (done) return; done = true; l.renderListeners.delete(cb); reject(new Error('접시 그리기가 멈춰서 타임랩스가 중단되었습니다.')); }, 8000);
     const cb = () => {
       if (done) return;
       done = true; window.clearTimeout(timer); l.renderListeners.delete(cb);
@@ -195,7 +195,7 @@ export async function recordTimelapse(o: TimelapseOptions): Promise<TimelapseRes
     let note: string | null = null;
     if (format === 'mp4' && !(await canRecordMp4())) {
       format = 'gif';
-      note = 'This browser cannot encode H.264 video, so the time-lapse was saved as a GIF.';
+      note = '이 브라우저는 H.264 영상을 인코딩할 수 없어 타임랩스를 GIF로 저장했습니다.';
     }
     const seconds = Math.max(1, Math.min(60, o.seconds));
     const sps = l.sim.params[0]?.secondsPerStep ?? 2;
@@ -213,7 +213,7 @@ export async function recordTimelapse(o: TimelapseOptions): Promise<TimelapseRes
     try { rec = await setup(format); } catch (e) {
       if (format !== 'mp4') throw e;
       format = 'gif';
-      note = 'The video encoder would not start, so the time-lapse was saved as a GIF.';
+      note = '영상 인코더가 시작되지 않아 타임랩스를 GIF로 저장했습니다.';
       rec = await setup(format);
     }
     const { fps, width, height } = rec;

@@ -37,15 +37,15 @@ export function registerExperiment(def: ExperimentDef): void { experiments.set(d
 export function listExperiments(): ExperimentDef[] { return [...experiments.values()].sort((a, b) => a.number - b.number); }
 
 for (const d of [
-  { id: 'first-contact', number: 1, title: 'First Contact', source: 'Physarum foraging biology' },
-  { id: 'maze', number: 2, title: 'The Maze', source: 'Nakagaki, Yamada and Toth 2000, Nature', preset: 'maze', query: 'seed=1', tools: ['tweezers'] },
+  { id: 'first-contact', number: 1, title: '첫 만남', source: 'Physarum 먹이 탐색 생물학' },
+  { id: 'maze', number: 2, title: '미로', source: 'Nakagaki, Yamada and Toth 2000, Nature', preset: 'maze', query: 'seed=1', tools: ['tweezers'] },
   { id: 'tokyo', number: 3, title: 'Tokyo', source: 'Tero et al. 2010, Science', preset: 'tokyo', query: 'seed=2', tools: ['projector', 'scalpel'] },
   { id: 'highways', number: 4, title: 'Highways', source: 'Adamatzky and colleagues, motorway bioevaluation' },
-  { id: 'memory', number: 5, title: 'Memory Without a Brain', source: 'Reid et al. 2012, PNAS' },
-  { id: 'diet', number: 6, title: 'The Balanced Diet', source: 'Dussutour et al. 2010, PNAS' },
-  { id: 'ignore', number: 7, title: 'Learning to Ignore', source: 'Boisseau, Vogel and Dussutour 2016' },
-  { id: 'anticipate', number: 8, title: 'It Saw That Coming', source: 'Saigusa et al. 2008, Phys. Rev. Lett.' },
-  { id: 'haste', number: 9, title: 'Haste Makes Waste', source: 'Latty and Beekman 2011' },
+  { id: 'memory', number: 5, title: '뇌 없는 기억', source: 'Reid et al. 2012, PNAS' },
+  { id: 'diet', number: 6, title: '균형 잡힌 식단', source: 'Dussutour et al. 2010, PNAS' },
+  { id: 'ignore', number: 7, title: '무시하는 법 배우기', source: 'Boisseau, Vogel and Dussutour 2016' },
+  { id: 'anticipate', number: 8, title: '올 줄 알았다', source: 'Saigusa et al. 2008, Phys. Rev. Lett.' },
+  { id: 'haste', number: 9, title: '서두르면 망친다', source: 'Latty and Beekman 2011' },
 ] satisfies ExperimentDef[]) registerExperiment(d);
 
 // ---------- the live dish ----------
@@ -81,15 +81,15 @@ function dishQuery(q: string): string {
 }
 
 const STAGE_TEXT: Record<string, string> = {
-  fonts: 'Unpacking the notebook',
-  gpu: 'Waking the graphics card',
-  sim: 'Pouring the agar',
-  scene: 'Setting up the dish',
-  assets: 'Laying out the bench',
-  warm: 'Letting the culture grow',
-  compile: 'Preparing the shaders',
-  shaders: 'Preparing the shaders',
-  bench: 'Timing the graphics card',
+  fonts: '노트 펼치는 중',
+  gpu: '그래픽 카드 깨우는 중',
+  sim: '한천 붓는 중',
+  scene: '접시 준비 중',
+  assets: '실험대 배치 중',
+  warm: '배양체 키우는 중',
+  compile: '셰이더 준비 중',
+  shaders: '셰이더 준비 중',
+  bench: '그래픽 카드 측정 중',
   ready: 'Ready',
 };
 export const stageText = (k: string): string => STAGE_TEXT[k] ?? k;
@@ -211,7 +211,7 @@ export async function boot(c: HTMLCanvasElement): Promise<void> {
     loading.value = { ...loading.value, visible: true, error: 'webgpu' };
     return;
   }
-  const l = await loadDish('preset=growth&seed=3&view=bench&warm=1600', 'Preparing the lab');
+  const l = await loadDish('preset=growth&seed=3&view=bench&warm=1600', '실험실 준비 중');
   if (l) { await enterGate(); menuPage.value = 'home'; mode.value = 'menu'; await reveal(); }
 }
 
@@ -245,7 +245,7 @@ export function goToMenu(page: 'home' | 'experiments' | 'settings' | 'credits' =
 
 /** Sandbox: the growth dish with every tool. Reuses the menu's dish when it is the growth preset. */
 export async function startSandbox(): Promise<void> {
-  const l = currentDish.includes('preset=growth') ? look : await loadDish('preset=growth&seed=3&view=macro&warm=600', 'Setting up a fresh dish');
+  const l = currentDish.includes('preset=growth') ? look : await loadDish('preset=growth&seed=3&view=macro&warm=600', '새 접시 준비 중');
   if (!l) return;
   currentExperiment = null;
   hud.toolsAllowed.value = ALL_TOOLS;
@@ -287,7 +287,7 @@ export const BLOB_TOOLS: readonly ToolId[] = ['tweezers', 'pipette', 'projector'
  */
 export async function startBlobDish(fresh = false): Promise<Look | null> {
   if (fresh) currentDish = '';
-  const l = await loadDish('preset=blob&view=macro&seed=1', 'The Blob');
+  const l = await loadDish('preset=blob&view=macro&seed=1', '블롭');
   if (!l) return null;
   currentExperiment = null;
   hud.toolsAllowed.value = BLOB_TOOLS;
@@ -335,7 +335,7 @@ export async function startMapLabDish(token: string, title: string): Promise<Loo
 export async function startBeatDish(run: number, region: string | null = null): Promise<Look | null> {
   const l = await loadDish(region
     ? `preset=maplab&view=macro&seed=2&region=${encodeURIComponent(region)}&beat=${run}`
-    : `preset=tokyo&view=macro&seed=2&beat=${run}`, 'Beat the Mold');
+    : `preset=tokyo&view=macro&seed=2&beat=${run}`, '점균을 이겨라');
   if (!l) return null;
   currentExperiment = null;
   hud.toolsAllowed.value = [];
@@ -385,7 +385,7 @@ export function microHover(clientX: number, clientY: number): boolean {
 async function enterMicroscopeAt(p: DishPoint): Promise<void> {
   if (!look) return;
   const ok = await look.microscope.enter(p.x, p.y, { reduceMotion: settings.value.reduceMotion });
-  if (!ok) showToast('That is bare agar. Click on a yellow tube to look inside it.');
+  if (!ok) showToast('맨 한천입니다. 노란 관을 클릭해 안을 들여다보세요.');
 }
 export function toggleLightBox(): void { hud.lightBox.value = !hud.lightBox.value; shot('lightbox-click', 'toggle'); }
 export function selectTool(t: ToolId | null): void {
@@ -521,21 +521,21 @@ export function readPhase(l: Look): Guidance {
     : bitten - foods.filter((f) => f.P + f.C <= (f.P0 + f.C0) * 0.05 && f.P + f.C < (f.P0 + f.C0) * 0.98).length;
   const left = foods.length - eatenOut;
   const shrinking = span >= 600 && l.sim.aliveTotal < old.alive * 0.85 && l.sim.aliveTotal < track.peak * 0.8;
-  const mstAction = { label: 'Show the shortest network (MST)', run: () => setOverlay('mst', !hud.overlays.value.mst) };
-  const oatAction = { label: 'Drop an oat', run: () => selectTool('tweezers') };
+  const mstAction = { label: '최단 네트워크 표시 (MST)', run: () => setOverlay('mst', !hud.overlays.value.mst) };
+  const oatAction = { label: '귀리 떨어뜨리기', run: () => selectTool('tweezers') };
   const of = (n: number) => `${n} of ${foods.length} ${foods.length === 1 ? 'oat' : 'oats'}`;
   let g: Guidance;
-  if (!c) g = { phase: 'SETTLING IN', line: 'The culture is on the agar. It takes a little while to start spreading.', action: { label: 'Watch the light box', run: () => toggleLightBox() } };
-  else if (l.sim.aliveTotal === 0) g = { phase: 'EMPTY DISH', line: 'Nothing is alive on this agar.', action: { label: 'Back to the notebook', run: () => goToMenu() } };
-  else if (c.state === ColonyState.SCLEROTIUM) g = { phase: 'SCLEROTIUM', line: 'It has dried into a dormant crust. Water will wake it within the hour.', action: { label: 'Pick up the pipette', run: () => selectTool('pipette') } };
-  else if (c.state === ColonyState.DRYING) g = { phase: 'DRYING OUT', line: 'Hungry and dry, it is starting to harden. Water it now to keep it moving.', action: { label: 'Pick up the pipette', run: () => selectTool('pipette') } };
-  else if (c.state === ColonyState.REVIVING) g = { phase: 'REVIVING', line: 'The water reached it. The crust is softening back into a moving plasmodium.', action: { label: 'Watch in Macro', run: () => setView('macro') } };
-  else if (foods.length > 0 && left === 0) g = { phase: 'EATEN OUT', line: `It has eaten all ${foods.length === 1 ? 'the oat' : `${foods.length} oats`} bare and is thinning out, hunting for more. Fresh oats will draw it out again.`, action: oatAction };
-  else if (shrinking) g = { phase: 'PULLING BACK', line: feeding > 0 ? `The network is shrinking. It still feeds on ${of(feeding)} and is letting tubes to the rest wither.` : `The network is shrinking: ${eatenOut > 0 ? `${eatenOut} eaten out, ` : ''}nothing new to feed on. Fresh oats near the front will turn it round.`, action: oatAction };
-  else if (feeding === 0 && bitten === 0) g = { phase: 'FORAGING', line: 'A fan-shaped front is searching the agar. It only senses food once it is close.', action: oatAction };
+  if (!c) g = { phase: '자리 잡는 중', line: '배양체가 한천 위에 놓였습니다. 퍼지기 시작하려면 잠시 걸립니다.', action: { label: '라이트 박스 보기', run: () => toggleLightBox() } };
+  else if (l.sim.aliveTotal === 0) g = { phase: '빈 접시', line: '이 한천에는 살아 있는 것이 없습니다.', action: { label: '노트로 돌아가기', run: () => goToMenu() } };
+  else if (c.state === ColonyState.SCLEROTIUM) g = { phase: 'SCLEROTIUM', line: '휴면 껍질로 말랐습니다. 물을 주면 한 시간 안에 깨어납니다.', action: { label: '피펫 집기', run: () => selectTool('pipette') } };
+  else if (c.state === ColonyState.DRYING) g = { phase: '마르는 중', line: '배고프고 건조해 굳기 시작했습니다. 지금 물을 주면 계속 움직입니다.', action: { label: '피펫 집기', run: () => selectTool('pipette') } };
+  else if (c.state === ColonyState.REVIVING) g = { phase: 'REVIVING', line: '물이 닿았습니다. 껍질이 부드러워지며 움직이는 원형질체로 돌아옵니다.', action: { label: '매크로로 보기', run: () => setView('macro') } };
+  else if (foods.length > 0 && left === 0) g = { phase: '먹이 소진', line: `It has eaten all ${foods.length === 1 ? 'the oat' : `${foods.length} oats`} bare and is thinning out, hunting for more. Fresh oats will draw it out again.`, action: oatAction };
+  else if (shrinking) g = { phase: '물러나는 중', line: feeding > 0 ? `The network is shrinking. It still feeds on ${of(feeding)} and is letting tubes to the rest wither.` : `The network is shrinking: ${eatenOut > 0 ? `${eatenOut} eaten out, ` : ''}nothing new to feed on. Fresh oats near the front will turn it round.`, action: oatAction };
+  else if (feeding === 0 && bitten === 0) g = { phase: 'FORAGING', line: '부채꼴 선단이 한천을 탐색하고 있습니다. 가까이 와야 먹이를 감지합니다.', action: oatAction };
   else if (feeding === 0) g = { phase: 'SEARCHING', line: `No oat is feeding it right now${eatenOut > 0 ? ` (${eatenOut} eaten out)` : ''}. The front is spreading out to look for more.`, action: oatAction };
-  else if (feeding < left) g = { phase: 'LINKING FOOD', line: `It is feeding on ${of(feeding)} now and thickening the tubes between them.`, action: mstAction };
-  else g = { phase: 'NETWORK', line: `It feeds on every oat left (${left}). Tubes nobody uses are being pruned away.`, action: { label: 'Open the light box', run: () => toggleLightBox() } };
+  else if (feeding < left) g = { phase: '먹이 연결 중', line: `It is feeding on ${of(feeding)} now and thickening the tubes between them.`, action: mstAction };
+  else g = { phase: 'NETWORK', line: `It feeds on every oat left (${left}). Tubes nobody uses are being pruned away.`, action: { label: '라이트 박스 열기', run: () => toggleLightBox() } };
   // Keep the same object while nothing changed so the card does not re-render.
   const key = `${g.phase}|${g.line}`;
   if (key === lastPhase && lastGuide) return lastGuide;
@@ -575,7 +575,7 @@ async function checkDyeLanding(l: Look, p: DishPoint): Promise<void> {
   const cx = Math.floor(p.x * w); const cy = Math.floor(p.y * w);
   let cov = 0;
   for (let y = Math.max(0, cy - r); y <= Math.min(w - 1, cy + r); y++) for (let x = Math.max(0, cx - r); x <= Math.min(w - 1, cx + r); x++) cov = Math.max(cov, grid[y * w + x] ?? 0);
-  if (cov < 0.15) showToast('The dye soaked into bare agar. Drop it on the mold to watch it stream.');
+  if (cov < 0.15) showToast('염료가 맨 한천에 스며들었습니다. 점균 위에 떨어뜨려야 흐르는 모습이 보입니다.');
 }
 /**
  * Pins a short label to the dish at (x, y) for `seconds` of real time (T3: each effect is named while
@@ -631,7 +631,7 @@ function installInput(): void {
       if (micro !== 'pick' || e.button !== 0) return;
       const p = screenToDish(look, canvas, e.clientX, e.clientY);
       fx('flash', e.clientX, e.clientY);
-      if (!p) { showToast('That is off the dish. Click on a yellow tube to look inside it.'); return; }
+      if (!p) { showToast('접시 밖입니다. 노란 관을 클릭해 안을 들여다보세요.'); return; }
       sfx('tap');
       void enterMicroscopeAt(p);
       return;
@@ -653,9 +653,9 @@ function installInput(): void {
     if (!LINE_TOOLS.has(tool)) {
       applier.tabletIndex = hud.tabletRatio.value;
       applier.begin(tool, p);
-      if (tool === 'dye') { void checkDyeLanding(look, p).catch(() => {}); tagDish('dye', p.x, p.y, 'Food dye: watch it stream', 8); }
-      else if (tool === 'salt') { attack('salt'); tagDish(`salt-${hud.toolUses.value}`, p.x, p.y, 'Salt: it avoids the brine', 5); }
-      else if (tool === 'projector') { attack('light'); tagDish('light', p.x, p.y, 'Light: it pulls away', 6); }
+      if (tool === 'dye') { void checkDyeLanding(look, p).catch(() => {}); tagDish('dye', p.x, p.y, '식용 색소: 흐르는 모습 보기', 8); }
+      else if (tool === 'salt') { attack('salt'); tagDish(`salt-${hud.toolUses.value}`, p.x, p.y, '소금: 소금물을 피한다', 5); }
+      else if (tool === 'projector') { attack('light'); tagDish('light', p.x, p.y, '빛: 멀어진다', 6); }
       if ((tool === 'tweezers' || tool === 'tablets') && Object.entries(hud.overlays.value).some(([k, v]) => v && k !== 'light' && k !== 'rail' && k !== 'labels')) look.refreshProximity();
       if (tool === 'salt') shot('salt-sprinkle', 'paint');
       // Light gets the light box's switch click, not the pipette's wet drip (critic r02 spot check).

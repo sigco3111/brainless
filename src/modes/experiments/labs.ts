@@ -163,7 +163,7 @@ export function labStatus(kind: LabKind, sim: SimView, groups: readonly { name: 
       const out = (name: string) => lanesOf(name).filter((l) => sim.food.some((f) => f.lane === l && f.firstBite >= 0)).length;
       const nf = lanesOf('fresh').length; const nc = lanesOf('coated').length;
       const f = out('fresh'); const c = out('coated');
-      return { phase: f + c === 0 ? 'IN THE TRAP' : 'ESCAPES', line: `Hour ${h.toFixed(0)}. Out of the trap: ${f} of ${nf} on fresh agar, ${c} of ${nc} on slime-coated agar. Its own trail marks where it has already searched.` };
+      return { phase: f + c === 0 ? '함정 속' : 'ESCAPES', line: `Hour ${h.toFixed(0)}. Out of the trap: ${f} of ${nf} on fresh agar, ${c} of ${nc} on slime-coated agar. Its own trail marks where it has already searched.` };
     }
     case 'diet': {
       const ls = lanesOf(str(params, 'd5Group', 'balanced'));
@@ -172,7 +172,7 @@ export function labStatus(kind: LabKind, sim: SimView, groups: readonly { name: 
       return {
         phase: P + C > 0 ? 'BALANCING' : 'FORAGING',
         line: P + C > 0 ? `Hour ${h.toFixed(1)}. Everything eaten so far comes to ${fmt(r)} parts protein per part carbohydrate. Neither food alone is 2 to 1.` : `Hour ${h.toFixed(1)}. The mold spreads toward both foods. It has not eaten yet.`,
-        waitPhase: 'SET OUT THE FOOD', waitLine: 'Pick up the food tablets and click the dish: each dish gets two unbalanced foods, one rich in protein and one rich in carbohydrate. The clock waits.', waitAction: 'Set them out as in the paper',
+        waitPhase: '먹이 놓기', waitLine: '먹이 정제를 집어 접시를 클릭하세요. 접시마다 균형이 맞지 않는 먹이가 둘 놓이는데, 하나는 단백질이 많고 하나는 탄수화물이 많습니다. 시계는 기다립니다.', waitAction: '논문처럼 놓기',
       };
     }
     case 'ignore': {
@@ -183,9 +183,9 @@ export function labStatus(kind: LabKind, sim: SimView, groups: readonly { name: 
       return {
         phase: `DAY ${day}`,
         line: `Day ${day} of 3. The mold goes back to the start each morning and must cross the quinine bridge to the oat. Trained molds have crossed ${crossed} times so far.`,
-        waitPhase: fuseWait ? 'FUSE' : 'BITTER BRIDGE',
-        waitLine: fuseWait ? 'Day 3. Cut a naive piece from fresh stock and fuse it with a trained piece: pick up the fuse and click the dish. The clock waits.' : 'Pick up the bitter bridge and click the dish to lay quinine across each bridge. The clock waits.',
-        waitAction: fuseWait ? 'Fuse them as in the paper' : 'Lay the bridges as in the paper',
+        waitPhase: fuseWait ? 'FUSE' : '쓴 다리',
+        waitLine: fuseWait ? '3일차. 새 조각을 신선한 개체에서 잘라 훈련된 조각과 융합하세요. 융합 도구를 집어 접시를 클릭하세요. 시계는 기다립니다.' : '쓴 다리를 집어 접시를 클릭하면 각 다리에 키니네를 놓습니다. 시계는 기다립니다.',
+        waitAction: fuseWait ? '논문처럼 융합하기' : '논문처럼 다리 놓기',
       };
     }
     case 'anticipate': {
@@ -193,7 +193,7 @@ export function labStatus(kind: LabKind, sim: SimView, groups: readonly { name: 
       return {
         phase: n === 0 ? 'STEADY' : 'PULSES',
         line: `Hour ${h.toFixed(1)}. ${n} cold, dry pulse${n === 1 ? '' : 's'} so far, every {interval} min, on the trained lanes. The control lanes get none. Watch for a slowdown when no pulse comes.`,
-        waitPhase: 'ENVIRONMENT', waitLine: 'Open the environment controller and start the pulses: pick an interval from 30 to 90 minutes. The level sends three, to the trained lanes only. The clock waits.', waitAction: 'Start them as in the paper',
+        waitPhase: 'ENVIRONMENT', waitLine: '환경 조절기를 열고 자극을 시작하세요: 30~90분 중 간격을 고릅니다. 이 레벨은 훈련된 길에만 세 번 보냅니다. 시계는 기다립니다.', waitAction: '논문처럼 시작하기',
       };
     }
     case 'haste': {

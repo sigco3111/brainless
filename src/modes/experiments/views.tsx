@@ -26,7 +26,7 @@ import card9 from '../../../assets/art/cards/level9.jpg';
 
 const CARDS: Record<string, string> = { level1: card1, level2: card2, level3: card3, level4: card4, level5: card5, level6: card6, level7: card7, level8: card8, level9: card9 };
 const VO = parseVoScript(VO_MD);
-const COUNTRY_NAME: Record<HighwayCountryId, string> = { uk: 'Great Britain', usa: 'USA', germany: 'Germany', italy: 'Italy', spain: 'Spain' };
+const COUNTRY_NAME: Record<HighwayCountryId, string> = { uk: '영국', usa: 'USA', germany: 'Germany', italy: 'Italy', spain: 'Spain' };
 
 function Cassette(p: { id: string }) {
   return (
@@ -63,14 +63,14 @@ function TapeControls(p: { vo: VoPlayer }) {
   const playing = st === 'playing';
   return (
     <div class="bl-deck">
-      <button type="button" class="bl-deck-btn" aria-label={playing ? 'Pause the tape' : 'Play the tape'}
+      <button type="button" class="bl-deck-btn" aria-label={playing ? '테이프 일시정지' : '테이프 재생'}
         onPointerEnter={() => sfx('tick')} onClick={() => { sfx('tap'); p.vo.toggle(); }}>
         <svg viewBox="0 0 16 16" aria-hidden="true">{playing ? <path d="M5 3.5 V12.5 M11 3.5 V12.5" /> : <path d="M5 3 L13 8 L5 13 Z" />}</svg>
       </button>
       <input type="range" class="bl-deck-scrub" min={0} max={Math.max(0.01, dur)} step={0.05} value={p.vo.position.value}
-        aria-label="Tape position" disabled={dur <= 0}
+        aria-label="테이프 위치" disabled={dur <= 0}
         onInput={(e) => p.vo.seek(Number((e.currentTarget as HTMLInputElement).value))} />
-      <span class="bl-mono" aria-label="Elapsed and total length">{clock(p.vo.position.value)} / {dur > 0 ? clock(dur) : '-:--'}</span>
+      <span class="bl-mono" aria-label="경과 시간과 전체 길이">{clock(p.vo.position.value)} / {dur > 0 ? clock(dur) : '-:--'}</span>
     </div>
   );
 }
@@ -89,15 +89,15 @@ export function Memo(p: { voId: string; title: string; tilt?: number; compact?: 
         <Cassette id={p.voId} />
         <div class="bl-memo-meta">
           <Label>{p.title}</Label>
-          <div class="bl-memo-from">From the PI, by microcassette</div>
+          <div class="bl-memo-from">PI가 마이크로카세트로 보냄</div>
           <Waveform text={text} progress={dur > 0 ? vo.position.value / dur : 0} level={vo.level.value} />
           {hasTape
             ? <TapeControls vo={vo} />
-            : <div class="bl-memo-len">{clock(spokenSeconds(text))} <span>transcript</span></div>}
+            : <div class="bl-memo-len">{clock(spokenSeconds(text))} <span>녹취록</span></div>}
         </div>
       </div>
       {/* With a recording the tape is the memo: the transcript (which retells the brief) folds away until asked for. */}
-      {hasTape && <button type="button" class="bl-memo-toggle" aria-expanded={open} onClick={() => { sfx('tap'); setOpen(!open); }}>{open ? 'Hide the transcript' : 'Read the transcript'}</button>}
+      {hasTape && <button type="button" class="bl-memo-toggle" aria-expanded={open} onClick={() => { sfx('tap'); setOpen(!open); }}>{open ? '녹취록 숨기기' : '녹취록 읽기'}</button>}
       {(!hasTape || open) && <div class="bl-memo-text bl-scroll">{text.split('\n\n').map((para) => <p>{para}</p>)}</div>}
     </div>
   );
@@ -137,9 +137,9 @@ export function BriefView(p: { level: LevelDef; kind: Kind; country: HighwayCoun
         <div class="bl-brief-cite">{l.card.citations.slice(0, 2).map((c) => <p>{c.text}</p>)}</div>
       </div>
       <div class="bl-brief-side">
-        <Memo voId={l.vo.brief} title="Voice memo" />
+        <Memo voId={l.vo.brief} title="음성 메모" />
         <div class="bl-brief-task bl-card bl-paper bl-index">
-          <Label>Tonight's job</Label>
+          <Label>오늘 밤 할 일</Label>
           <p>{l.card.inGame}</p>
           {l.card.agency && <p class="bl-brief-agency">{l.card.agency}</p>}
           {choice && (
@@ -160,8 +160,8 @@ export function BriefView(p: { level: LevelDef; kind: Kind; country: HighwayCoun
             </div>
           )}
           <div class="bl-brief-actions">
-            <Button onClick={p.onBegin} class="bl-begin">Begin the experiment</Button>
-            <Button quiet onClick={p.onBack} hotkey="Esc">Notebook</Button>
+            <Button onClick={p.onBegin} class="bl-begin">실험 시작</Button>
+            <Button quiet onClick={p.onBack} hotkey="Esc">노트</Button>
           </div>
         </div>
       </div>
@@ -172,8 +172,8 @@ export function BriefView(p: { level: LevelDef; kind: Kind; country: HighwayCoun
 const TIER_NAME: Record<MedalTier, string> = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' };
 
 function Unlocks(p: { level: LevelDef; medal: MedalTier | null }): ComponentChildren {
-  if (!p.medal) return <Pencil>Earn a medal to unlock the next experiment.</Pencil>;
-  const names: Record<string, string> = { tweezers: 'tweezers', pipette: 'pipette', lightBox: 'light box', mazeEditor: 'maze editor', lightProjector: 'light projector', networkOverlay: 'network overlay', mapLab: 'Map Lab' };
+  if (!p.medal) return <Pencil>메달을 따면 다음 실험이 열립니다.</Pencil>;
+  const names: Record<string, string> = { tweezers: 'tweezers', pipette: 'pipette', lightBox: 'light box', mazeEditor: 'maze editor', lightProjector: 'light projector', networkOverlay: 'network overlay', mapLab: '지도 실험실' };
   const u = p.level.unlocks.filter((x) => x !== 'nextLevel').map((x) => names[x] ?? x);
   return <Pencil>{`Unlocked: ${[...u, ...(p.level.unlocks.includes('nextLevel') ? ['the next experiment'] : [])].join(', ')}.`}</Pencil>;
 }
@@ -194,20 +194,20 @@ export function ResultsView(p: { data: PlateData; level: LevelDef; medal: MedalT
       <div class="bl-plate-wrap bl-card"><ResultsPlate data={p.data} /></div>
       <div class="bl-res-side">
         <div class="bl-res-medal bl-card bl-paper bl-index">
-          <Label>Result</Label>
-          <div class="bl-res-tier">{p.medal ? `${TIER_NAME[p.medal]} medal` : 'No medal yet'}</div>
+          <Label>결과</Label>
+          <div class="bl-res-tier">{p.medal ? `${TIER_NAME[p.medal]} medal` : '아직 메달 없음'}</div>
           {p.data.verdict && <p class="bl-res-verdict">{p.data.verdict}</p>}
-          <p class="bl-res-desc"><span class="bl-res-k">{p.medal ? `${TIER_NAME[p.medal]} asks for` : 'To pass'}</span>{p.medal ? p.level.medals[p.medal].description : p.level.success.description}</p>
+          <p class="bl-res-desc"><span class="bl-res-k">{p.medal ? `${TIER_NAME[p.medal]} asks for` : '통과 조건'}</span>{p.medal ? p.level.medals[p.medal].description : p.level.success.description}</p>
           <Unlocks level={p.level} medal={p.medal} />
           <div class="bl-res-memo">
-            <div class="bl-res-memo-head"><Cassette id={vo} /><Label>The PI, on tape</Label></div>
+            <div class="bl-res-memo-head"><Cassette id={vo} /><Label>PI, 테이프로</Label></div>
             <TapeControls vo={tape} />
             <p>{VO.get(vo)?.text ?? ''}</p>
           </div>
           <div class="bl-res-actions">
-            {p.next && <Button onClick={p.next} class="bl-next">Next experiment</Button>}
-            <Button quiet onClick={p.again}>Run it again</Button>
-            <Button quiet onClick={p.back} hotkey="Esc">Notebook</Button>
+            {p.next && <Button onClick={p.next} class="bl-next">다음 실험</Button>}
+            <Button quiet onClick={p.again}>다시 하기</Button>
+            <Button quiet onClick={p.back} hotkey="Esc">노트</Button>
           </div>
         </div>
       </div>

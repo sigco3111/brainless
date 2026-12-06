@@ -256,7 +256,7 @@ export interface FrameSource {
  */
 export function nextRender<T>(look: Look, grab: () => T): Promise<T> {
   return new Promise<T>((resolve, reject) => {
-    const timer = window.setTimeout(() => { look.renderListeners.delete(cb); reject(new Error('The dish stopped drawing.')); }, 8000);
+    const timer = window.setTimeout(() => { look.renderListeners.delete(cb); reject(new Error('접시 그리기가 멈췄습니다.')); }, 8000);
     const cb = () => { window.clearTimeout(timer); look.renderListeners.delete(cb); try { resolve(grab()); } catch (e) { reject(e as Error); } };
     look.renderListeners.add(cb);
   });

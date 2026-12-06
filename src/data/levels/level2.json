@@ -1,49 +1,185 @@
 {
   "id": "level2",
   "number": 2,
-  "title": "The Maze",
+  "title": "미로",
   "basedOn": "Nakagaki, Yamada and Toth (2000), Nature, maze-solving by an amoeboid organism",
   "setup": {
     "kind": "scenario",
     "scenario": "qa/scenarios/d2-maze.json"
   },
-  "tools": ["tweezers", "pipette", "lightBox", "camera"],
-  "overlays": ["paperFigure"],
+  "tools": [
+    "tweezers",
+    "pipette",
+    "lightBox",
+    "camera"
+  ],
+  "overlays": [
+    "paperFigure"
+  ],
   "events": [
-    { "at": { "moment": "start" }, "action": "prompt", "text": "Small pieces of plasmodium go into the maze. Give them time: they spread down every corridor and fuse into one organism." },
-    { "at": { "tick": 2000 }, "action": "prompt", "text": "The maze is full. Put one food block at each of the two glowing exits. Medals: bronze solves it, silver also clears 95% of the dead ends, gold also wants a single tube 4 to 8 hours after the food, the paper's schedule.", "tool": "tweezers" },
-    { "at": { "tick": 2000 }, "action": "pauseUntil", "tool": "tweezers" },
-    { "at": { "tick": 2000 }, "action": "autoAction", "scenarioAction": "layoutFood", "text": "If the blocks are not placed, they go in at the two exits exactly as in the paper." },
-    { "at": { "tick": 4000 }, "action": "prompt", "text": "Four hours on: the dead ends are emptying. Two routes are still in the running." },
-    { "at": { "moment": "detectorPass" }, "action": "prompt", "text": "One tube, the short way round. Compare it with the paper's photograph." }
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "prompt",
+      "text": "미로에 원형질체 조각을 넣습니다. 시간을 주세요. 모든 통로로 퍼져 나가 하나의 개체로 합쳐집니다."
+    },
+    {
+      "at": {
+        "tick": 2000
+      },
+      "action": "prompt",
+      "text": "미로가 가득 찼습니다. 빛나는 두 출구에 먹이 블록을 하나씩 놓으세요. 메달: 동메달은 해결, 은메달은 막다른 길의 95% 이상 정리, 금메달은 먹이를 준 뒤 4~8시간 사이에 관이 하나로 정리되는 것(논문의 일정)입니다.",
+      "tool": "tweezers"
+    },
+    {
+      "at": {
+        "tick": 2000
+      },
+      "action": "pauseUntil",
+      "tool": "tweezers"
+    },
+    {
+      "at": {
+        "tick": 2000
+      },
+      "action": "autoAction",
+      "scenarioAction": "layoutFood",
+      "text": "블록을 놓지 않으면 논문과 똑같이 두 출구에 놓입니다."
+    },
+    {
+      "at": {
+        "tick": 4000
+      },
+      "action": "prompt",
+      "text": "네 시간이 지났습니다. 막다른 길이 비어 가고 있고, 두 경로가 아직 경쟁 중입니다."
+    },
+    {
+      "at": {
+        "moment": "detectorPass"
+      },
+      "action": "prompt",
+      "text": "가장 짧은 길로 이어진 관 하나. 논문의 사진과 비교해 보세요."
+    }
   ],
   "success": {
-    "detectors": [{ "id": "physarum.d2", "mode": "final" }],
-    "description": "The tube between the two food blocks runs through the short α₂ corridor, on one of the two shortest routes (within 1.05 times the shortest), and at least 90% of the dead-end tube has retracted."
+    "detectors": [
+      {
+        "id": "physarum.d2",
+        "mode": "final"
+      }
+    ],
+    "description": "두 먹이 블록 사이의 관이 짧은 α₂ 통로를 지나 가장 짧은 두 경로 중 하나(최단의 1.05배 이내)를 따르고, 막다른 길 관의 90% 이상이 물러났습니다."
   },
   "medals": {
-    "bronze": { "label": "Solved", "description": "The tube takes a shortest route and the dead ends retract.", "all": [{ "metric": "pass", "op": "==", "value": true }] },
-    "silver": { "label": "Clean maze", "description": "Solved, with at least 95% of the dead-end tube gone.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "maze.deadEndRetracted", "op": ">=", "value": 0.95 }] },
-    "gold": { "label": "As in Nakagaki 2000", "description": "Solved with one single tube and 95% of the dead ends gone, the single tube settling 4 to 8 sim hours after the food went in, on the paper's timeline.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "maze.deadEndRetracted", "op": ">=", "value": 0.95 }, { "metric": "maze.routes", "op": "==", "value": 1 }, { "metric": "maze.hoursAfterFood", "op": ">=", "value": 4 }, { "metric": "maze.hoursAfterFood", "op": "<=", "value": 8 }] }
+    "bronze": {
+      "label": "해결",
+      "description": "관이 최단 경로를 따르고 막다른 길이 물러났습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        }
+      ]
+    },
+    "silver": {
+      "label": "깨끗한 미로",
+      "description": "해결했고 막다른 길 관의 95% 이상이 사라졌습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "maze.deadEndRetracted",
+          "op": ">=",
+          "value": 0.95
+        }
+      ]
+    },
+    "gold": {
+      "label": "Nakagaki 2000과 같게",
+      "description": "관 하나로 해결하고 막다른 길의 95%가 사라졌으며, 관이 먹이를 준 뒤 시뮬레이션 시간 4~8시간 사이에 정리되어 논문의 일정과 같습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "maze.deadEndRetracted",
+          "op": ">=",
+          "value": 0.95
+        },
+        {
+          "metric": "maze.routes",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "metric": "maze.hoursAfterFood",
+          "op": ">=",
+          "value": 4
+        },
+        {
+          "metric": "maze.hoursAfterFood",
+          "op": "<=",
+          "value": 8
+        }
+      ]
+    }
   },
   "card": {
-    "title": "Maze-solving by an amoeboid organism",
-    "setup": "Nakagaki and colleagues cut a maze out of plastic film laid on agar. Pieces of plasmodium placed inside spread and fused until one organism filled every corridor. Then two small agar blocks of oat-flake food went in, one at the start and one at the end.",
-    "finding": "Within about four hours the branches in the dead ends shrank away, leaving tubes only along routes between the two foods. About four hours later a single thick tube remained along the shortest route. There were four possible routes, of about 77, 78, 85 and 86 mm. Whenever a connecting tube formed (17 of 19 trials), it used the shorter of the first two corridors; the two second corridors differ by only about a millimetre and were chosen about equally. No brain, no map: just tubes that grow where flow is strong and fade where it is weak.",
-    "inGame": "Place the two food blocks, then wait. You pass when one tube follows a shortest route (through the short corridor, within 1.05 times the optimum) and at least 90% of the dead ends have emptied.",
-    "agency": "Your call: put the food in any time from hour 2 while the pieces are still fusing, or wait as the paper did until they are one organism (the clock stops at hour 4).",
+    "title": "아메바 모양 생물의 미로 풀이",
+    "setup": "Nakagaki 연구팀은 한천 위에 놓은 플라스틱 필름을 잘라 미로를 만들었습니다. 안에 놓은 원형질체 조각들이 퍼지고 합쳐져 하나의 개체가 모든 통로를 채웠습니다. 그다음 귀리 먹이가 든 작은 한천 블록 둘을 시작점과 끝점에 하나씩 넣었습니다.",
+    "finding": "약 네 시간 안에 막다른 길의 가지가 줄어들고 두 먹이 사이 경로에만 관이 남았습니다. 네 시간쯤 뒤에는 최단 경로를 따라 굵은 관 하나가 남았습니다. 가능한 경로는 약 77, 78, 85, 86mm의 네 가지였습니다. 연결 관이 생길 때마다(19회 중 17회) 처음 두 통로 중 짧은 쪽을 썼고, 두 번째 통로 둘은 약 1mm 차이라 거의 같은 빈도로 선택되었습니다. 뇌도 지도도 없이, 흐름이 센 곳에서 자라고 약한 곳에서 사라지는 관만으로 해낸 일입니다.",
+    "inGame": "먹이 블록 두 개를 놓고 기다리세요. 관 하나가 최단 경로(짧은 통로를 지나고 최적의 1.05배 이내)를 따르고 막다른 길의 90% 이상이 비면 통과입니다.",
+    "agency": "선택: 조각들이 합쳐지는 중인 2시간째부터 먹이를 넣어도 되고, 논문처럼 하나의 개체가 될 때까지 기다려도 됩니다(시계는 4시간째에 멈춥니다).",
     "numbers": [
-      { "label": "Corridors α₁ and α₂", "value": "41 and 33 mm (each plus or minus 1 mm)", "approximate": false },
-      { "label": "Corridors β₁ and β₂", "value": "44 and 45 mm (each plus or minus 1 mm)", "approximate": false },
-      { "label": "Trials that formed a connecting tube", "value": "17 of 19", "approximate": false },
-      { "label": "Time to a single shortest tube", "value": "about 8 hours after the food", "approximate": true },
-      { "label": "Food blocks", "value": "0.5 by 1 by 2 cm of agar with ground oat flakes", "approximate": false }
+      {
+        "label": "통로 α₁과 α₂",
+        "value": "41mm와 33mm (각각 ±1mm)",
+        "approximate": false
+      },
+      {
+        "label": "통로 β₁과 β₂",
+        "value": "44mm와 45mm (각각 ±1mm)",
+        "approximate": false
+      },
+      {
+        "label": "연결 관이 생긴 시도 수",
+        "value": "19회 중 17회",
+        "approximate": false
+      },
+      {
+        "label": "단일 최단 관이 되기까지의 시간",
+        "value": "먹이를 준 뒤 약 8시간",
+        "approximate": true
+      },
+      {
+        "label": "먹이 블록",
+        "value": "빻은 귀리 조각이 든 한천 0.5 x 1 x 2cm",
+        "approximate": false
+      }
     ],
     "citations": [
-      { "text": "Nakagaki T, Yamada H, Toth A. Maze-solving by an amoeboid organism. Nature 407:470 (2000).", "doi": "10.1038/35035159" }
+      {
+        "text": "Nakagaki T, Yamada H, Toth A. Maze-solving by an amoeboid organism. Nature 407:470 (2000).",
+        "doi": "10.1038/35035159"
+      }
     ],
     "illustration": "assets/art/cards/level2.jpg"
   },
-  "unlocks": ["mazeEditor", "nextLevel"],
-  "vo": { "brief": "L2-BRIEF", "matched": "L2-MATCHED", "beat": "L2-BEAT", "missed": "L2-MISSED" }
+  "unlocks": [
+    "mazeEditor",
+    "nextLevel"
+  ],
+  "vo": {
+    "brief": "L2-BRIEF",
+    "matched": "L2-MATCHED",
+    "beat": "L2-BEAT",
+    "missed": "L2-MISSED"
+  }
 }

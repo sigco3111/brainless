@@ -1,49 +1,183 @@
 {
   "id": "level7",
   "number": 7,
-  "title": "Learning to Ignore",
-  "basedOn": "Boisseau, Vogel and Dussutour (2016), Proc R Soc B, habituation; Vogel and Dussutour (2016), Proc R Soc B, learning passed on by fusion",
+  "title": "무시하는 법 배우기",
+  "basedOn": "Boisseau, Vogel, Dussutour (2016), Proc R Soc B, 습관화. Vogel and Dussutour (2016), Proc R Soc B, 융합으로 전달되는 학습",
   "setup": {
     "kind": "scenario",
     "scenario": "qa/scenarios/d6-habituation.json"
   },
-  "tools": ["bitterBridge", "scalpel", "fuse", "pipette", "tweezers", "camera"],
+  "tools": [
+    "bitterBridge",
+    "scalpel",
+    "fuse",
+    "pipette",
+    "tweezers",
+    "camera"
+  ],
   "overlays": [],
   "events": [
-    { "at": { "moment": "start" }, "action": "prompt", "text": "Food on the far side, and a narrow agar bridge laced with quinine in between. The mold hates the taste. Watch how long it hesitates at the edge.", "tool": "bitterBridge" },
-    { "at": { "moment": "start" }, "action": "pauseUntil", "tool": "bitterBridge" },
-    { "at": { "moment": "firstToolUse" }, "action": "prompt", "text": "Day one. The clock skips the nights: each morning the mold goes back to the start and crosses again." },
-    { "at": { "tick": 12000 }, "action": "prompt", "text": "Two days in. Is the hesitation shrinking? Now cut a piece from a naive mold that has never met the bridge, and fuse the two.", "tool": "scalpel" },
-    { "at": { "tick": 12000 }, "action": "pauseUntil", "tool": "fuse" },
-    { "at": { "moment": "detectorPass" }, "action": "prompt", "text": "The fused mold crosses like the trained one. Nothing was taught. Something in the cytoplasm flowed across once a vein joined them." }
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "prompt",
+      "text": "건너편에 먹이가 있고, 그 사이에 키니네를 바른 좁은 한천 다리가 있습니다. 점균은 그 맛을 싫어합니다. 가장자리에서 얼마나 망설이는지 지켜보세요.",
+      "tool": "bitterBridge"
+    },
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "pauseUntil",
+      "tool": "bitterBridge"
+    },
+    {
+      "at": {
+        "moment": "firstToolUse"
+      },
+      "action": "prompt",
+      "text": "첫째 날. 시계는 밤을 건너뜁니다. 매일 아침 점균은 출발점으로 돌아가 다시 건넙니다."
+    },
+    {
+      "at": {
+        "tick": 12000
+      },
+      "action": "prompt",
+      "text": "이틀이 지났습니다. 망설임이 줄고 있나요? 이제 다리를 한 번도 만난 적 없는 순진한 점균에서 한 조각을 잘라 둘을 융합하세요.",
+      "tool": "scalpel"
+    },
+    {
+      "at": {
+        "tick": 12000
+      },
+      "action": "pauseUntil",
+      "tool": "fuse"
+    },
+    {
+      "at": {
+        "moment": "detectorPass"
+      },
+      "action": "prompt",
+      "text": "융합된 점균이 훈련된 점균처럼 건넙니다. 가르친 것은 없습니다. 정맥이 이어지자 세포질 속 무언가가 건너간 것입니다."
+    }
   ],
   "success": {
-    "detectors": [{ "id": "physarum.d6", "mode": "final", "params": { "minDays": 3, "fusedTolerance": 0.25 } }],
-    "description": "The trained mold's crossing delay falls across at least 3 training days, and after fusion the naive partner crosses with a delay within 25% of the trained mold's."
+    "detectors": [
+      {
+        "id": "physarum.d6",
+        "mode": "final",
+        "params": {
+          "minDays": 3,
+          "fusedTolerance": 0.25
+        }
+      }
+    ],
+    "description": "훈련된 점균의 건너기 지연이 훈련 3일 이상에 걸쳐 줄어들고, 융합 후 순진한 쪽이 훈련된 점균 지연의 25% 이내로 건넙니다."
   },
   "medals": {
-    "bronze": { "label": "Habituated", "description": "The delay fell across three or more days, and the fused mold crossed like a trained one.", "all": [{ "metric": "pass", "op": "==", "value": true }] },
-    "silver": { "label": "Thick skinned", "description": "Bronze, with the crossing delay at least halved from the first day to the last.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "habit.delayDrop", "op": ">=", "value": 0.5 }] },
-    "gold": { "label": "Passed it on", "description": "Silver, and the fused mold's delay within 10% of the trained mold's.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "habit.delayDrop", "op": ">=", "value": 0.5 }, { "metric": "habit.fusedRatio", "op": "<=", "value": 1.1 }] }
+    "bronze": {
+      "label": "습관화됨",
+      "description": "지연이 사흘 이상에 걸쳐 줄었고, 융합된 점균이 훈련된 점균처럼 건넜습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        }
+      ]
+    },
+    "silver": {
+      "label": "두꺼운 피부",
+      "description": "동메달 조건에 더해, 건너기 지연이 첫날에서 마지막 날까지 절반 이하로 줄었습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "habit.delayDrop",
+          "op": ">=",
+          "value": 0.5
+        }
+      ]
+    },
+    "gold": {
+      "label": "전달 성공",
+      "description": "은메달 조건에 더해, 융합된 점균의 지연이 훈련된 점균의 10% 이내입니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "habit.delayDrop",
+          "op": ">=",
+          "value": 0.5
+        },
+        {
+          "metric": "habit.fusedRatio",
+          "op": "<=",
+          "value": 1.1
+        }
+      ]
+    }
   },
   "card": {
-    "title": "Learning to ignore, and passing it on",
-    "setup": "Romain Boisseau, David Vogel and Audrey Dussutour made molds cross a small agar bridge, 13 mm long and 15 mm wide, to reach food. For the trained groups the bridge was laced with a bitter substance the mold avoids: quinine at 4 mM or caffeine at 1 mM. Each mold crossed once a day for five days, was tested on day 6, rested for two days on plain agar, and was tested again on day 9. Control molds crossed plain bridges.",
-    "finding": "At first the bitter bridges held the molds up. Day after day the hesitation shrank, falling off in an exponential curve with each exposure: the response faded with repetition, the hallmark of habituation, the simplest kind of learning. After the two days of rest the aversion partly came back. In a second study, Vogel and Dussutour taught molds to ignore salt, then fused them with naive molds. After about three hours fused, once a vein had formed between them, the naive partner crossed salt like a trained mold. One trained mold was enough to pass it on to a group of three or four.",
-    "inGame": "Train a mold across the bitter bridge over several days and watch its crossing delay fall. Then cut a naive mold from fresh stock with the scalpel and fuse the two. You pass when the delay falls across at least three days and the fused mold crosses like the trained one. The game uses one bitter bridge for both studies; the fusion study used salt.",
+    "title": "무시하는 법 배우기와 전달하기",
+    "setup": "Romain Boisseau, David Vogel, Audrey Dussutour는 점균이 먹이에 닿으려고 길이 13mm, 너비 15mm의 작은 한천 다리를 건너게 했습니다. 훈련 집단의 다리에는 점균이 피하는 쓴 물질을 발랐습니다: 4mM 키니네 또는 1mM 카페인. 각 점균은 닷새 동안 하루 한 번 건넜고, 6일째에 시험했으며, 이틀간 일반 한천에서 쉰 뒤 9일째 다시 시험했습니다. 대조군은 일반 다리를 건넜습니다.",
+    "finding": "처음에는 쓴 다리가 점균을 붙잡았습니다. 날이 갈수록 망설임이 줄었고, 노출마다 지수 곡선으로 감소했습니다. 반복에 따라 반응이 약해지는 것은 가장 단순한 학습인 습관화의 특징입니다. 이틀을 쉬고 나자 혐오가 일부 돌아왔습니다. 두 번째 연구에서 Vogel과 Dussutour는 점균에게 소금을 무시하도록 가르친 뒤 순진한 점균과 융합시켰습니다. 융합 약 세 시간 뒤, 둘 사이에 정맥이 생기자 순진한 쪽도 훈련된 점균처럼 소금을 건넜습니다. 훈련된 점균 하나로 세네 마리 집단에 전달하기에 충분했습니다.",
+    "inGame": "쓴 다리 위로 점균을 며칠에 걸쳐 훈련시키며 건너기 지연이 줄어드는 것을 보세요. 그다음 새 개체에서 순진한 점균을 메스로 잘라 둘을 융합하세요. 지연이 사흘 이상에 걸쳐 줄고 융합된 점균이 훈련된 점균처럼 건너면 통과입니다. 게임은 두 연구에 같은 쓴 다리를 쓰지만, 융합 연구에서는 소금을 썼습니다.",
     "numbers": [
-      { "label": "Bridge", "value": "13 mm long, 15 mm wide, 2 mm high", "approximate": false },
-      { "label": "Bitter substances", "value": "quinine 4 mM, caffeine 1 mM", "approximate": false },
-      { "label": "Schedule", "value": "trained days 1 to 5, test day 6, rest days 7 and 8, test day 9", "approximate": false },
-      { "label": "Fusion time before the learning passed on", "value": "about 3 hours (not after 1 hour)", "approximate": true },
-      { "label": "Trained molds needed in a fusion", "value": "one, in groups of 3 or 4", "approximate": false }
+      {
+        "label": "다리",
+        "value": "길이 13mm, 너비 15mm, 높이 2mm",
+        "approximate": false
+      },
+      {
+        "label": "쓴 물질",
+        "value": "키니네 4mM, 카페인 1mM",
+        "approximate": false
+      },
+      {
+        "label": "일정",
+        "value": "훈련 1~5일, 시험 6일, 휴식 7~8일, 시험 9일",
+        "approximate": false
+      },
+      {
+        "label": "학습이 전달되기 전의 융합 시간",
+        "value": "약 3시간 (1시간 후에는 안 됨)",
+        "approximate": true
+      },
+      {
+        "label": "융합에 필요한 훈련된 점균 수",
+        "value": "하나, 3~4마리 집단에서",
+        "approximate": false
+      }
     ],
     "citations": [
-      { "text": "Boisseau RP, Vogel D, Dussutour A. Habituation in non-neural organisms: evidence from slime moulds. Proc R Soc B 283(1829):20160446 (2016).", "doi": "10.1098/rspb.2016.0446" },
-      { "text": "Vogel D, Dussutour A. Direct transfer of learned behaviour via cell fusion in non-neural organisms. Proc R Soc B 283:20162382 (2016).", "doi": "10.1098/rspb.2016.2382" }
+      {
+        "text": "Boisseau RP, Vogel D, Dussutour A. Habituation in non-neural organisms: evidence from slime moulds. Proc R Soc B 283(1829):20160446 (2016).",
+        "doi": "10.1098/rspb.2016.0446"
+      },
+      {
+        "text": "Vogel D, Dussutour A. Direct transfer of learned behaviour via cell fusion in non-neural organisms. Proc R Soc B 283:20162382 (2016).",
+        "doi": "10.1098/rspb.2016.2382"
+      }
     ],
     "illustration": "assets/art/cards/level7.jpg"
   },
-  "unlocks": ["scalpel", "fuse", "nextLevel"],
-  "vo": { "brief": "L7-BRIEF", "matched": "L7-MATCHED", "beat": "L7-BEAT", "missed": "L7-MISSED" }
+  "unlocks": [
+    "scalpel",
+    "fuse",
+    "nextLevel"
+  ],
+  "vo": {
+    "brief": "L7-BRIEF",
+    "matched": "L7-MATCHED",
+    "beat": "L7-BEAT",
+    "missed": "L7-MISSED"
+  }
 }

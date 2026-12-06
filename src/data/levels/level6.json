@@ -1,46 +1,171 @@
 {
   "id": "level6",
   "number": 6,
-  "title": "The Balanced Diet",
-  "basedOn": "Dussutour, Latty, Beekman and Simpson (2010), PNAS, nutrient balancing in an amoeboid organism",
+  "title": "균형 잡힌 식단",
+  "basedOn": "Dussutour, Latty, Beekman, Simpson (2010), PNAS, 아메바 모양 생물의 영양 균형",
   "setup": {
     "kind": "scenario",
     "scenario": "qa/scenarios/d5-diet.json"
   },
-  "tools": ["foodTablets", "pipette", "lightBox", "camera"],
+  "tools": [
+    "foodTablets",
+    "pipette",
+    "lightBox",
+    "camera"
+  ],
   "overlays": [],
   "events": [
-    { "at": { "moment": "start" }, "action": "prompt", "text": "Five kinds of food tablet, from sugary blue to protein-rich red. Lay out a spread: any mix, any number.", "tool": "foodTablets" },
-    { "at": { "moment": "start" }, "action": "pauseUntil", "tool": "foodTablets" },
-    { "at": { "moment": "firstToolUse" }, "action": "prompt", "text": "Before you run it, guess which tablets it will settle on. The notebook keeps your guess." },
-    { "at": { "moment": "detectorPass" }, "action": "prompt", "text": "Look at what it ate, not where it sat. It split itself across tablets so the total came out near two parts protein to one part carbohydrate." }
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "prompt",
+      "text": "설탕이 많은 파란색에서 단백질이 풍부한 빨간색까지 다섯 종류의 먹이 정제. 원하는 대로 몇 개든 섞어 배치하세요.",
+      "tool": "foodTablets"
+    },
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "pauseUntil",
+      "tool": "foodTablets"
+    },
+    {
+      "at": {
+        "moment": "firstToolUse"
+      },
+      "action": "prompt",
+      "text": "실행하기 전에 어느 정제에 자리 잡을지 예상해 보세요. 노트가 예상을 기록해 둡니다."
+    },
+    {
+      "at": {
+        "moment": "detectorPass"
+      },
+      "action": "prompt",
+      "text": "앉아 있던 곳이 아니라 먹은 것을 보세요. 몸을 여러 정제에 나누어, 전체 섭취량이 단백질 2 대 탄수화물 1에 가깝게 맞춰졌습니다."
+    }
   ],
   "success": {
-    "detectors": [{ "id": "physarum.d5", "mode": "final", "params": { "targetPC": 2, "tolerance": 0.5 } }],
-    "description": "The protein to carbohydrate ratio of everything the mold has eaten converges to between 1.5 and 2.5 (target 2 to 1) and stays there through the end of the run."
+    "detectors": [
+      {
+        "id": "physarum.d5",
+        "mode": "final",
+        "params": {
+          "targetPC": 2,
+          "tolerance": 0.5
+        }
+      }
+    ],
+    "description": "점균이 먹은 모든 것의 단백질 대 탄수화물 비율이 1.5~2.5(목표 2 대 1) 사이로 수렴해 실행이 끝날 때까지 유지됩니다."
   },
   "medals": {
-    "bronze": { "label": "Balanced", "description": "Its intake settled between 1.5 and 2.5 parts protein per part carbohydrate.", "all": [{ "metric": "pass", "op": "==", "value": true }] },
-    "silver": { "label": "Nutritionist", "description": "Intake within 1.75 to 2.25 parts protein per part carbohydrate.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "diet.pcRatio", "op": ">=", "value": 1.75 }, { "metric": "diet.pcRatio", "op": "<=", "value": 2.25 }] },
-    "gold": { "label": "No 2 to 1 tablet needed", "description": "Silver, on a spread with no 2 to 1 tablet in it: the mold mixed its own diet from the foods on offer.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "diet.pcRatio", "op": ">=", "value": 1.75 }, { "metric": "diet.pcRatio", "op": "<=", "value": 2.25 }, { "metric": "diet.mixed", "op": "==", "value": true }] }
+    "bronze": {
+      "label": "균형",
+      "description": "섭취량이 탄수화물 1에 단백질 1.5~2.5 사이에 자리 잡았습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        }
+      ]
+    },
+    "silver": {
+      "label": "영양사",
+      "description": "섭취량이 탄수화물 1에 단백질 1.75~2.25 범위입니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "diet.pcRatio",
+          "op": ">=",
+          "value": 1.75
+        },
+        {
+          "metric": "diet.pcRatio",
+          "op": "<=",
+          "value": 2.25
+        }
+      ]
+    },
+    "gold": {
+      "label": "2 대 1 정제 없이도",
+      "description": "은메달 조건에 더해, 2 대 1 정제가 없는 배치에서 점균이 주어진 먹이로 스스로 식단을 맞췄습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "diet.pcRatio",
+          "op": ">=",
+          "value": 1.75
+        },
+        {
+          "metric": "diet.pcRatio",
+          "op": "<=",
+          "value": 2.25
+        },
+        {
+          "metric": "diet.mixed",
+          "op": "==",
+          "value": true
+        }
+      ]
+    }
   },
   "card": {
-    "title": "A brainless nutritionist",
-    "setup": "Audrey Dussutour, Tanya Latty, Madeleine Beekman and Stephen Simpson made 35 foods that differed in their mix of protein and carbohydrate and in how concentrated they were (40, 80 or 160 grams per litre). First they grew 350 small pieces of plasmodium, each on a single food, to find the mix it does best on. Then they gave molds choices: pairs of foods, and in the hardest test, eleven foods at once.",
-    "finding": "Growth peaked on foods with about twice as much protein as carbohydrate. Given a choice between two unbalanced foods, the mold spread its body over both in the proportions that brought its overall intake close to that mix. With eleven foods on offer, most of its body settled on foods between 1 to 1 and 2 to 1. Sugar was the danger: no mold survived on food with more than 60 grams of glucose per litre.",
-    "inGame": "Lay out food tablets of five protein to carbohydrate ratios (1:3, 1:2, 1:1, 2:1 and 3:1), predict where it will settle, then run it. You pass when the ratio of everything it has eaten settles near 2 to 1. Gold asks for that balance from a spread with no 2 to 1 tablet in it.",
+    "title": "뇌 없는 영양사",
+    "setup": "Audrey Dussutour, Tanya Latty, Madeleine Beekman, Stephen Simpson은 단백질과 탄수화물의 배합, 그리고 농도(리터당 40, 80, 160g)가 다른 먹이 35가지를 만들었습니다. 먼저 작은 원형질체 조각 350개를 먹이 하나씩에서 키워 가장 잘 자라는 배합을 찾았습니다. 그다음 두 먹이 쌍으로, 가장 어려운 실험에서는 열한 가지 먹이를 한꺼번에 선택하게 했습니다.",
+    "finding": "성장은 단백질이 탄수화물의 약 두 배인 먹이에서 가장 좋았습니다. 균형이 맞지 않는 두 먹이 중에서 고를 때, 점균은 전체 섭취가 그 비율에 가까워지도록 몸을 양쪽에 나누어 퍼뜨렸습니다. 먹이 열한 가지를 주었을 때 몸 대부분이 1 대 1에서 2 대 1 사이의 먹이에 자리 잡았습니다. 위험한 것은 설탕이었습니다. 포도당이 리터당 60g을 넘는 먹이에서는 어떤 점균도 살아남지 못했습니다.",
+    "inGame": "단백질 대 탄수화물 비율이 다섯 가지(1:3, 1:2, 1:1, 2:1, 3:1)인 먹이 정제를 배치하고, 어디에 자리 잡을지 예측한 뒤 실행하세요. 먹은 것 전체의 비율이 2 대 1 근처에 자리 잡으면 통과입니다. 금메달은 2 대 1 정제가 없는 배치에서 그 균형을 요구합니다.",
     "numbers": [
-      { "label": "Foods made", "value": "35 protein and carbohydrate mixes", "approximate": false },
-      { "label": "Food concentrations", "value": "40, 80 and 160 g per litre", "approximate": false },
-      { "label": "Best mix for growth", "value": "about 2 protein : 1 carbohydrate", "approximate": true },
-      { "label": "Largest choice test", "value": "11 foods at once", "approximate": false },
-      { "label": "Glucose limit", "value": "none survived above 60 g per litre", "approximate": false }
+      {
+        "label": "만든 먹이",
+        "value": "단백질과 탄수화물 배합 35가지",
+        "approximate": false
+      },
+      {
+        "label": "먹이 농도",
+        "value": "리터당 40, 80, 160g",
+        "approximate": false
+      },
+      {
+        "label": "성장에 가장 좋은 배합",
+        "value": "단백질 약 2 : 탄수화물 1",
+        "approximate": true
+      },
+      {
+        "label": "가장 큰 선택 실험",
+        "value": "11가지 먹이 동시에",
+        "approximate": false
+      },
+      {
+        "label": "포도당 한계",
+        "value": "리터당 60g 초과에서는 모두 생존하지 못함",
+        "approximate": false
+      }
     ],
     "citations": [
-      { "text": "Dussutour A, Latty T, Beekman M, Simpson SJ. Amoeboid organism solves complex nutritional challenges. Proc Natl Acad Sci USA 107(10):4607-4611 (2010).", "doi": "10.1073/pnas.0912198107" }
+      {
+        "text": "Dussutour A, Latty T, Beekman M, Simpson SJ. Amoeboid organism solves complex nutritional challenges. Proc Natl Acad Sci USA 107(10):4607-4611 (2010).",
+        "doi": "10.1073/pnas.0912198107"
+      }
     ],
     "illustration": "assets/art/cards/level6.jpg"
   },
-  "unlocks": ["foodTablets", "nextLevel"],
-  "vo": { "brief": "L6-BRIEF", "matched": "L6-MATCHED", "beat": "L6-BEAT", "missed": "L6-MISSED" }
+  "unlocks": [
+    "foodTablets",
+    "nextLevel"
+  ],
+  "vo": {
+    "brief": "L6-BRIEF",
+    "matched": "L6-MATCHED",
+    "beat": "L6-BEAT",
+    "missed": "L6-MISSED"
+  }
 }

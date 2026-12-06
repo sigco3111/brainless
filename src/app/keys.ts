@@ -15,12 +15,12 @@ export const DEFAULT_KEYS: Record<GameAction, string[]> = {
 
 /** Settings page rows, in order, with plain names. */
 export const ACTION_LABELS: readonly { id: GameAction; label: string }[] = [
-  { id: 'viewBench', label: 'Bench view' }, { id: 'viewMacro', label: 'Macro view' }, { id: 'microscope', label: 'Microscope' },
-  { id: 'lightBox', label: 'Light box' }, { id: 'pause', label: 'Pause and resume' },
-  { id: 'tweezers', label: 'Tweezers (oats)' }, { id: 'tablets', label: 'Food tablets' }, { id: 'pipette', label: 'Pipette (water)' },
-  { id: 'projector', label: 'Light projector' }, { id: 'salt', label: 'Salt' }, { id: 'bridge', label: 'Bitter bridge' },
+  { id: 'viewBench', label: '실험대 보기' }, { id: 'viewMacro', label: '매크로 보기' }, { id: 'microscope', label: '현미경' },
+  { id: 'lightBox', label: '라이트 박스' }, { id: 'pause', label: '일시정지 및 재개' },
+  { id: 'tweezers', label: '핀셋 (귀리)' }, { id: 'tablets', label: '먹이 정제' }, { id: 'pipette', label: '피펫 (물)' },
+  { id: 'projector', label: '빛 프로젝터' }, { id: 'salt', label: 'Salt' }, { id: 'bridge', label: '쓴 다리' },
   { id: 'scalpel', label: 'Scalpel' }, { id: 'fuse', label: 'Fuse' }, { id: 'dye', label: 'Dye' },
-  { id: 'env', label: 'Environment controller' }, { id: 'strain', label: 'Strain selector' },
+  { id: 'env', label: '환경 조절기' }, { id: 'strain', label: '균주 선택기' },
 ];
 
 export const TOOL_ACTIONS: readonly ToolId[] = ['tweezers', 'pipette', 'projector', 'salt', 'scalpel', 'tablets', 'bridge', 'fuse', 'env', 'strain', 'dye'];

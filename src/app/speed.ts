@@ -93,13 +93,13 @@ export function offeredSpeeds(ceiling: number | null, ids: readonly SpeedId[] = 
   const top = ids[ids.length - 1]!;
   for (const id of ids) {
     const q = SPEEDS.find((s) => s.id === id)!;
-    if (id === 'pause') { out.push({ id, label: q.label, tip: 'Pause the clock.' }); continue; }
+    if (id === 'pause') { out.push({ id, label: q.label, tip: '시계를 멈춥니다.' }); continue; }
     // 1x and 10x always stay (a slow or busy machine still gets the everyday speeds); 100x and up go when out of reach.
     const reach = ceiling === null || ceiling >= q.x * 0.9 || q.x <= 10;
     if (id !== top && reach) { out.push({ id, label: q.label, tip: `${q.x} simulated minutes per second.` }); continue; }
     if (id === top) {
       const label = ceiling !== null && !reach ? `Max ${formatX(ceiling)}` : q.x >= 1000 ? 'Max' : q.label;
-      out.push({ id, label, tip: ceiling !== null && !reach ? `About ${formatX(ceiling)}: as fast as this dish runs on your graphics card.` : 'As fast as this dish runs on your graphics card.' });
+      out.push({ id, label, tip: ceiling !== null && !reach ? `About ${formatX(ceiling)}: as fast as this dish runs on your graphics card.` : '이 접시가 그래픽 카드에서 낼 수 있는 가장 빠른 속도.' });
     }
   }
   return out;

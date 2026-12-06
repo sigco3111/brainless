@@ -1,59 +1,237 @@
 {
   "id": "level1",
   "number": 1,
-  "title": "First Contact",
-  "basedOn": "Basic foraging biology of Physarum polycephalum (Nakagaki and Guy 2008 review)",
+  "title": "첫 만남",
+  "basedOn": "Physarum polycephalum의 기본 먹이 탐색 생물학 (Nakagaki and Guy 2008 리뷰)",
   "setup": {
     "kind": "scenario",
     "scenario": "qa/scenarios/d1-network.json",
     "overrides": {
       "humidity": 0.4,
-      "inoculum": { "x": 0.5, "y": 0.5, "radius": 0.03, "agents": 6000, "startState": "sclerotium" },
+      "inoculum": {
+        "x": 0.5,
+        "y": 0.5,
+        "radius": 0.03,
+        "agents": 6000,
+        "startState": "sclerotium"
+      },
       "food": [
-        { "x": 0.73, "y": 0.44, "radius": 0.012, "P": 60, "C": 30 },
-        { "x": 0.62, "y": 0.72, "radius": 0.012, "P": 60, "C": 30 },
-        { "x": 0.33, "y": 0.66, "radius": 0.012, "P": 60, "C": 30 },
-        { "x": 0.29, "y": 0.4, "radius": 0.012, "P": 60, "C": 30 },
-        { "x": 0.52, "y": 0.24, "radius": 0.012, "P": 60, "C": 30 }
+        {
+          "x": 0.73,
+          "y": 0.44,
+          "radius": 0.012,
+          "P": 60,
+          "C": 30
+        },
+        {
+          "x": 0.62,
+          "y": 0.72,
+          "radius": 0.012,
+          "P": 60,
+          "C": 30
+        },
+        {
+          "x": 0.33,
+          "y": 0.66,
+          "radius": 0.012,
+          "P": 60,
+          "C": 30
+        },
+        {
+          "x": 0.29,
+          "y": 0.4,
+          "radius": 0.012,
+          "P": 60,
+          "C": 30
+        },
+        {
+          "x": 0.52,
+          "y": 0.24,
+          "radius": 0.012,
+          "P": 60,
+          "C": 30
+        }
       ],
-      "foodNodes": [[0.73, 0.44], [0.62, 0.72], [0.33, 0.66], [0.29, 0.4], [0.52, 0.24]],
+      "foodNodes": [
+        [
+          0.73,
+          0.44
+        ],
+        [
+          0.62,
+          0.72
+        ],
+        [
+          0.33,
+          0.66
+        ],
+        [
+          0.29,
+          0.4
+        ],
+        [
+          0.52,
+          0.24
+        ]
+      ],
       "ticks": 9000
     }
   },
-  "tools": ["pipette", "tweezers", "camera"],
+  "tools": [
+    "pipette",
+    "tweezers",
+    "camera"
+  ],
   "overlays": [],
   "events": [
-    { "at": { "moment": "start" }, "action": "prompt", "text": "A dry orange crust on fresh agar. It is not dead, it is waiting. Give it a few drops of water.", "tool": "pipette" },
-    { "at": { "moment": "start" }, "action": "pauseUntil", "tool": "pipette" },
-    { "at": { "moment": "firstToolUse" }, "action": "scenarioEvent", "scenarioAction": "water", "text": "Water on the sclerotium: it revives over the next sim hour." },
-    { "at": { "tick": 600 }, "action": "prompt", "text": "Five oat flakes are already on the plate. Move them with the tweezers if you like, or add more.", "tool": "tweezers" },
-    { "at": { "tick": 600 }, "action": "unlockOverlay", "overlay": "lightMask" },
-    { "at": { "moment": "detectorPass" }, "action": "prompt", "text": "Every oat is on one network. Watch the thin tubes fade while the busy ones thicken." }
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "prompt",
+      "text": "신선한 한천 위의 마른 주황색 껍질. 죽은 게 아니라 기다리는 중입니다. 물 몇 방울을 주세요.",
+      "tool": "pipette"
+    },
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "pauseUntil",
+      "tool": "pipette"
+    },
+    {
+      "at": {
+        "moment": "firstToolUse"
+      },
+      "action": "scenarioEvent",
+      "scenarioAction": "water",
+      "text": "균핵에 물을 주었습니다. 시뮬레이션 시간으로 한 시간 안에 되살아납니다."
+    },
+    {
+      "at": {
+        "tick": 600
+      },
+      "action": "prompt",
+      "text": "한천 위에 귀리 조각 다섯 개가 이미 놓여 있습니다. 원하면 핀셋으로 옮기거나 더 추가하세요.",
+      "tool": "tweezers"
+    },
+    {
+      "at": {
+        "tick": 600
+      },
+      "action": "unlockOverlay",
+      "overlay": "lightMask"
+    },
+    {
+      "at": {
+        "moment": "detectorPass"
+      },
+      "action": "prompt",
+      "text": "모든 귀리가 하나의 네트워크에 연결되었습니다. 가는 관은 사라지고 붐비는 관은 굵어지는 모습을 지켜보세요."
+    }
   ],
   "success": {
-    "detectors": [{ "id": "physarum.d1", "mode": "any", "params": { "oats": 5 } }],
-    "description": "The revived plasmodium reaches all 5 oats and joins them in one connected tube network within the budget."
+    "detectors": [
+      {
+        "id": "physarum.d1",
+        "mode": "any",
+        "params": {
+          "oats": 5
+        }
+      }
+    ],
+    "description": "되살아난 원형질체가 귀리 5개에 모두 닿고, 제한 시간 안에 하나로 이어진 관 네트워크로 연결합니다."
   },
   "medals": {
-    "bronze": { "label": "It lives", "description": "Revived, and all 5 oats joined in one network.", "all": [{ "metric": "pass", "op": "==", "value": true }] },
-    "silver": { "label": "Quick study", "description": "All 5 oats joined in the first 60% of the budget.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "budgetFraction", "op": "<=", "value": 0.6 }] },
-    "gold": { "label": "Lean network", "description": "Joined in the first 60% of the budget, with a network no longer than 1.6 times the minimum spanning tree.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "budgetFraction", "op": "<=", "value": 0.6 }, { "metric": "net.tl", "op": "<=", "value": 1.6 }] }
+    "bronze": {
+      "label": "살아 있다",
+      "description": "되살아났고 귀리 5개가 모두 하나의 네트워크로 연결되었습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        }
+      ]
+    },
+    "silver": {
+      "label": "빠른 학습",
+      "description": "제한 시간의 처음 60% 안에 귀리 5개를 모두 연결했습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "budgetFraction",
+          "op": "<=",
+          "value": 0.6
+        }
+      ]
+    },
+    "gold": {
+      "label": "군더더기 없는 네트워크",
+      "description": "제한 시간의 처음 60% 안에 연결했고, 네트워크 길이가 최소 신장 트리의 1.6배 이하입니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "budgetFraction",
+          "op": "<=",
+          "value": 0.6
+        },
+        {
+          "metric": "net.tl",
+          "op": "<=",
+          "value": 1.6
+        }
+      ]
+    }
   },
   "card": {
-    "title": "A single cell that forages",
-    "setup": "Physarum polycephalum is a slime mold: one giant cell with many nuclei and no brain. When food runs out and the agar dries, it hardens into a dormant crust called a sclerotium. Add water and it wakes, spreads as a fan-shaped sheet, and follows the chemical scent of food.",
-    "finding": "Behind the advancing front the sheet breaks up into a network of tubes. Cytoplasm sloshes back and forth through them in a rhythm called shuttle streaming, roughly every two minutes. Tubes that carry a lot of flow thicken; tubes that carry little thin out and vanish. That simple rule, repeated for hours, is how a cell with no brain builds an efficient network between its meals.",
-    "inGame": "Revive the sclerotium with the pipette, then let it reach the five oats. You pass when all five sit on one connected network.",
+    "title": "먹이를 찾는 단세포",
+    "setup": "Physarum polycephalum은 점균입니다. 핵이 많고 뇌가 없는 하나의 거대한 세포입니다. 먹이가 떨어지고 한천이 마르면 균핵이라는 휴면 껍질로 굳습니다. 물을 주면 깨어나 부채꼴 판 모양으로 퍼지며 먹이의 화학적 냄새를 따라갑니다.",
+    "finding": "전진하는 선단 뒤에서 판 모양의 몸이 관 네트워크로 갈라집니다. 세포질은 약 2분 주기의 '왕복 흐름'으로 관 속을 오갑니다. 흐름이 많은 관은 굵어지고, 적은 관은 가늘어지다 사라집니다. 이 단순한 규칙이 몇 시간 동안 반복되면서, 뇌 없는 세포가 먹이 사이에 효율적인 네트워크를 만듭니다.",
+    "inGame": "피펫으로 균핵을 되살린 뒤 귀리 다섯 개에 닿게 하세요. 다섯 개가 모두 하나의 연결된 네트워크에 놓이면 통과입니다.",
     "numbers": [
-      { "label": "Shuttle streaming period", "value": "about 2 minutes", "approximate": true },
-      { "label": "Peak flow speed in a tube", "value": "about 1 mm per second", "approximate": true },
-      { "label": "Time for a tube to adapt its thickness", "value": "10 to 20 minutes", "approximate": true }
+      {
+        "label": "왕복 흐름 주기",
+        "value": "약 2분",
+        "approximate": true
+      },
+      {
+        "label": "관 속 최고 흐름 속도",
+        "value": "초당 약 1mm",
+        "approximate": true
+      },
+      {
+        "label": "관이 굵기를 조정하는 데 걸리는 시간",
+        "value": "10~20분",
+        "approximate": true
+      }
     ],
     "citations": [
-      { "text": "Nakagaki T, Guy RD. Intelligent behaviors of amoeboid movement based on complex dynamics of soft matter. Soft Matter 4:57-67 (2008).", "doi": "10.1039/b706317m" }
+      {
+        "text": "Nakagaki T, Guy RD. Intelligent behaviors of amoeboid movement based on complex dynamics of soft matter. Soft Matter 4:57-67 (2008).",
+        "doi": "10.1039/b706317m"
+      }
     ],
     "illustration": "assets/art/cards/level1.jpg"
   },
-  "unlocks": ["tweezers", "pipette", "lightBox", "nextLevel"],
-  "vo": { "brief": "L1-BRIEF", "matched": "L1-MATCHED", "beat": "L1-BEAT", "missed": "L1-MISSED" }
+  "unlocks": [
+    "tweezers",
+    "pipette",
+    "lightBox",
+    "nextLevel"
+  ],
+  "vo": {
+    "brief": "L1-BRIEF",
+    "matched": "L1-MATCHED",
+    "beat": "L1-BEAT",
+    "missed": "L1-MISSED"
+  }
 }

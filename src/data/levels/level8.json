@@ -1,46 +1,162 @@
 {
   "id": "level8",
   "number": 8,
-  "title": "It Saw That Coming",
-  "basedOn": "Saigusa, Tero, Nakagaki and Kuramoto (2008), Physical Review Letters, amoebae anticipate periodic events",
+  "title": "올 줄 알았다",
+  "basedOn": "Saigusa, Tero, Nakagaki, Kuramoto (2008), Physical Review Letters, 아메바의 주기적 사건 예측",
   "setup": {
     "kind": "scenario",
     "scenario": "qa/scenarios/d7-anticipation.json"
   },
-  "tools": ["environmentController", "pipette", "camera"],
+  "tools": [
+    "environmentController",
+    "pipette",
+    "camera"
+  ],
   "overlays": [],
   "events": [
-    { "at": { "moment": "start" }, "action": "prompt", "text": "A long, narrow lane of agar, warm and humid. The mold crawls along it at a steady pace. The ruler marks its front every few minutes." },
-    { "at": { "moment": "start" }, "action": "prompt", "text": "Set the environment controller: a short cold, dry pulse at a fixed interval. Three pulses, then nothing.", "tool": "environmentController" },
-    { "at": { "moment": "start" }, "action": "pauseUntil", "tool": "environmentController" },
-    { "at": { "moment": "firstToolUse" }, "action": "prompt", "text": "Each pulse, it slows. Watch the ruler marks bunch up." },
-    { "at": { "moment": "detectorPass" }, "action": "prompt", "text": "No pulse came, and it slowed anyway, right on schedule. It kept time." }
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "prompt",
+      "text": "따뜻하고 습한 길고 좁은 한천 길. 점균이 일정한 속도로 기어갑니다. 눈금자가 몇 분마다 선단을 표시합니다."
+    },
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "prompt",
+      "text": "환경 조절기를 설정하세요: 일정한 간격으로 짧고 차갑고 건조한 자극. 세 번 주고 나면 그만둡니다.",
+      "tool": "environmentController"
+    },
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "pauseUntil",
+      "tool": "environmentController"
+    },
+    {
+      "at": {
+        "moment": "firstToolUse"
+      },
+      "action": "prompt",
+      "text": "자극이 올 때마다 느려집니다. 눈금 표시가 촘촘해지는 것을 보세요."
+    },
+    {
+      "at": {
+        "moment": "detectorPass"
+      },
+      "action": "prompt",
+      "text": "자극이 오지 않았는데도 정확히 그 시간에 느려졌습니다. 시간을 센 것입니다."
+    }
   ],
   "success": {
-    "detectors": [{ "id": "physarum.d7", "mode": "final", "params": { "pulses": 3, "window": 0.2 } }],
-    "description": "After three pulses at the chosen interval stop, the front slows on its own within 20% of an interval of the time the next pulse would have come."
+    "detectors": [
+      {
+        "id": "physarum.d7",
+        "mode": "final",
+        "params": {
+          "pulses": 3,
+          "window": 0.2
+        }
+      }
+    ],
+    "description": "선택한 간격으로 세 번의 자극이 멈춘 뒤, 다음 자극이 왔을 시간의 한 주기의 20% 이내에서 선단이 스스로 느려집니다."
   },
   "medals": {
-    "bronze": { "label": "Saw it coming", "description": "At least one spontaneous slowdown on schedule after the pulses stopped.", "all": [{ "metric": "pass", "op": "==", "value": true }] },
-    "silver": { "label": "Keeps good time", "description": "Bronze, with slowdowns at half or more of the expected times you watched.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "anticipate.hitRate", "op": ">=", "value": 0.5 }] },
-    "gold": { "label": "One-shot recall", "description": "Silver, and after the rhythm faded, a single new pulse brought the timed slowdowns back.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "anticipate.hitRate", "op": ">=", "value": 0.5 }, { "metric": "anticipate.recall", "op": "==", "value": true }] }
+    "bronze": {
+      "label": "예상했다",
+      "description": "자극이 멈춘 뒤 일정에 맞춘 자발적 감속이 한 번 이상 있었습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        }
+      ]
+    },
+    "silver": {
+      "label": "시간을 잘 지킨다",
+      "description": "동메달 조건에 더해, 지켜본 예상 시간의 절반 이상에서 감속이 일어났습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "anticipate.hitRate",
+          "op": ">=",
+          "value": 0.5
+        }
+      ]
+    },
+    "gold": {
+      "label": "한 번에 되살리기",
+      "description": "은메달 조건에 더해, 리듬이 사라진 뒤 새 자극 한 번으로 시간에 맞춘 감속이 돌아왔습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "anticipate.hitRate",
+          "op": ">=",
+          "value": 0.5
+        },
+        {
+          "metric": "anticipate.recall",
+          "op": "==",
+          "value": true
+        }
+      ]
+    }
   },
   "card": {
-    "title": "Amoebae anticipate periodic events",
-    "setup": "Tetsu Saigusa, Atsushi Tero, Toshiyuki Nakagaki and Yoshiki Kuramoto let a plasmodium crawl along a narrow lane of agar in a warm, humid chamber and tracked how fast its front moved. Then they made conditions briefly worse, cooler and drier, for a few minutes at a time, three times at a fixed interval. Each time, the mold slowed down.",
-    "finding": "After the pulses stopped, the mold slowed down on its own at about the moment the next pulse would have arrived, as if it expected it. These spontaneous slowdowns faded after a while. Then, after a quiet spell, one single new pulse was enough to bring the timed slowdowns back. The effect was seen at intervals of about 30 to 90 minutes. The authors explained it with a model in which the cell carries many internal rhythms of different periods, and the pulses pick out and strengthen the ones that match.",
-    "inGame": "Set the environment controller to send cold, dry pulses at a fixed interval and watch the front stall each time. Then stop the pulses. You pass when the mold slows at the expected time even though nothing happened. Gold asks for the paper's one-shot recall as well.",
+    "title": "아메바의 주기적 사건 예측",
+    "setup": "Tetsu Saigusa, Atsushi Tero, Toshiyuki Nakagaki, Yoshiki Kuramoto는 따뜻하고 습한 챔버에서 원형질체를 좁은 한천 길을 따라 기어가게 하고 선단의 속도를 추적했습니다. 그다음 몇 분씩 조건을 잠시 나쁘게, 더 차갑고 건조하게 하는 일을 일정한 간격으로 세 번 했습니다. 그때마다 점균은 느려졌습니다.",
+    "finding": "자극이 멈춘 뒤에도 점균은 다음 자극이 올 즈음에 스스로 느려졌고, 마치 그것을 기대하는 듯했습니다. 이 자발적 감속은 얼마 뒤 사라졌습니다. 그런 다음 조용한 시간이 지나고 새 자극 한 번만으로 시간에 맞춘 감속이 돌아왔습니다. 이 효과는 약 30~90분 간격에서 나타났습니다. 저자들은 세포가 서로 다른 주기의 내부 리듬을 많이 갖고 있고 자극이 맞는 리듬을 골라 강화한다는 모델로 설명했습니다.",
+    "inGame": "환경 조절기로 일정한 간격의 차갑고 건조한 자극을 보내고 선단이 그때마다 멈추는 것을 보세요. 그다음 자극을 멈추세요. 아무 일도 없었는데 예상 시간에 점균이 느려지면 통과입니다. 금메달은 논문의 한 번에 되살리기도 요구합니다.",
     "numbers": [
-      { "label": "Pulses before the test", "value": "3", "approximate": false },
-      { "label": "Intervals tested", "value": "about 30 to 90 minutes", "approximate": true },
-      { "label": "Normal chamber", "value": "about 26 C, 90% humidity", "approximate": true },
-      { "label": "Pulse", "value": "about 10 minutes, cooler and drier", "approximate": true }
+      {
+        "label": "시험 전 자극 횟수",
+        "value": "3",
+        "approximate": false
+      },
+      {
+        "label": "시험한 간격",
+        "value": "약 30~90분",
+        "approximate": true
+      },
+      {
+        "label": "일반 챔버",
+        "value": "약 26도, 습도 90%",
+        "approximate": true
+      },
+      {
+        "label": "자극",
+        "value": "약 10분, 더 차갑고 건조하게",
+        "approximate": true
+      }
     ],
     "citations": [
-      { "text": "Saigusa T, Tero A, Nakagaki T, Kuramoto Y. Amoebae anticipate periodic events. Physical Review Letters 100:018101 (2008).", "doi": "10.1103/PhysRevLett.100.018101" }
+      {
+        "text": "Saigusa T, Tero A, Nakagaki T, Kuramoto Y. Amoebae anticipate periodic events. Physical Review Letters 100:018101 (2008).",
+        "doi": "10.1103/PhysRevLett.100.018101"
+      }
     ],
     "illustration": "assets/art/cards/level8.jpg"
   },
-  "unlocks": ["environmentController", "nextLevel"],
-  "vo": { "brief": "L8-BRIEF", "matched": "L8-MATCHED", "beat": "L8-BEAT", "missed": "L8-MISSED" }
+  "unlocks": [
+    "environmentController",
+    "nextLevel"
+  ],
+  "vo": {
+    "brief": "L8-BRIEF",
+    "matched": "L8-MATCHED",
+    "beat": "L8-BEAT",
+    "missed": "L8-MISSED"
+  }
 }

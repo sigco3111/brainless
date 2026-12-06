@@ -94,14 +94,14 @@ export function screenToDish(look: Look, canvas: HTMLCanvasElement, clientX: num
 export function placementProblem(look: Look, canvas: HTMLCanvasElement, p: DishPoint, r: number, blockers: readonly DOMRect[]): string | null {
   const size = look.sim.size;
   const half = r * OAT_SCALE * 0.75; // a flake's footprint radius, about
-  if (Math.hypot(p.x - 0.5, p.y - 0.5) > DISH_R - half) return 'Too close to the rim. Drop it a little further in.';
+  if (Math.hypot(p.x - 0.5, p.y - 0.5) > DISH_R - half) return '가장자리에 너무 가깝습니다. 조금 더 안쪽에 떨어뜨리세요.';
   for (const f of look.sim.food) {
     const fr = (f.r / size) * OAT_SCALE * 0.75;
-    if (Math.hypot(p.x - f.x / size, p.y - f.y / size) < (half + fr) * 0.8) return 'There is food there already. Drop it on clear agar.';
+    if (Math.hypot(p.x - f.x / size, p.y - f.y / size) < (half + fr) * 0.8) return '이미 먹이가 있습니다. 빈 한천에 떨어뜨리세요.';
   }
   for (const [dx, dy] of [[0, 0], [half, 0], [-half, 0], [0, half], [0, -half]] as const) {
     const s = dishToScreen(look, canvas, { x: p.x + dx, y: p.y + dy });
-    if (s && blockers.some((b) => s.x >= b.left && s.x <= b.right && s.y >= b.top && s.y <= b.bottom)) return 'That spot is under the tray. Drop it where you can see it.';
+    if (s && blockers.some((b) => s.x >= b.left && s.x <= b.right && s.y >= b.top && s.y <= b.bottom)) return '그 자리는 트레이 아래입니다. 보이는 곳에 떨어뜨리세요.';
   }
   return null;
 }

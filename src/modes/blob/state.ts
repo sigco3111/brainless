@@ -328,7 +328,7 @@ async function applyAway(l: Look): Promise<void> {
   } catch (e) {
     console.error('catch-up failed', e);
     bl.catchup.value = null; bl.phase.value = 'live';
-    showToast('The time away could not be simulated; the Blob carries on from where you left it.');
+    showToast('떨어져 있던 시간을 시뮬레이션하지 못했습니다. 블롭은 두고 간 상태에서 이어집니다.');
     return;
   }
   lastRelaxSim = l.sim.simSeconds;
@@ -513,7 +513,7 @@ export async function exportAwayVideo(prefer: TimelapseFormat = 'mp4'): Promise<
     return { name, bytes: blob.size, format };
   } catch (e) {
     console.error('time-lapse export failed', e);
-    showToast('The time-lapse could not be written.');
+    showToast('타임랩스를 만들지 못했습니다.');
     return null;
   } finally {
     player.destroy();
@@ -619,7 +619,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 export async function exportBlob(): Promise<void> {
   const rec = bl.record.value;
   if (!rec || bl.busy.value) return;
-  bl.busy.value = 'Packing the dish';
+  bl.busy.value = '접시 포장 중';
   try {
     addEvent('exported');
     const bytes = await saveNow('manual');
@@ -631,7 +631,7 @@ export async function exportBlob(): Promise<void> {
 
 /** Replaces the current Blob with one from .blob bytes. */
 export async function importBytes(bytes: Uint8Array): Promise<void> {
-  bl.busy.value = 'Unpacking the dish';
+  bl.busy.value = '접시 푸는 중';
   try {
     const snap = await unpackSnapshot(bytes, { magic: BLOB_MAGIC });
     check(snap);
@@ -646,9 +646,9 @@ export async function importBytes(bytes: Uint8Array): Promise<void> {
     bl.phase.value = 'live';
     startScheduler();
     await saveNow('manual');
-    showToast(`${bl.record.value?.name ?? 'The Blob'} is back on the bench.`);
+    showToast(`${bl.record.value?.name ?? '블롭'} is back on the bench.`);
   } catch (e) {
-    showToast(e instanceof Error ? e.message : 'That file could not be read as a Blob.');
+    showToast(e instanceof Error ? e.message : '그 파일을 블롭으로 읽을 수 없습니다.');
     if (!liveLook) bl.phase.value = 'error';
     else if (bl.phase.value === 'loading') bl.phase.value = bl.record.value ? 'live' : 'naming';
   } finally { bl.busy.value = null; }

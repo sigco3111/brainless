@@ -1,48 +1,190 @@
 {
   "id": "level3",
   "number": 3,
-  "title": "Tokyo",
-  "basedOn": "Tero et al. (2010), Science, Rules for biologically inspired adaptive network design",
+  "title": "도쿄",
+  "basedOn": "Tero et al. (2010), Science, 생물에서 영감을 얻은 적응형 네트워크 설계 규칙",
   "setup": {
     "kind": "scenario",
     "scenario": "qa/scenarios/d3-tokyo.json"
   },
-  "tools": ["pipette", "lightProjector", "lightBox", "camera"],
-  "overlays": ["lightMask", "paperFigure"],
+  "tools": [
+    "pipette",
+    "lightProjector",
+    "lightBox",
+    "camera"
+  ],
+  "overlays": [
+    "lightMask",
+    "paperFigure"
+  ],
   "events": [
-    { "at": { "moment": "start" }, "action": "prompt", "text": "Thirty-six oats where the towns are, Tokyo in the middle, the sea and lakes lit so nothing grows there. The plasmodium starts on Tokyo." },
-    { "at": { "moment": "start" }, "action": "unlockOverlay", "overlay": "lightMask" },
-    { "at": { "tick": 2000 }, "action": "prompt", "text": "It has spread over the land. Now it starts pruning." },
-    { "at": { "moment": "results" }, "action": "unlockOverlay", "overlay": "realNetwork" }
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "prompt",
+      "text": "마을이 있는 자리마다 귀리 서른여섯 개, 한가운데는 도쿄, 바다와 호수는 빛으로 비춰 아무것도 자라지 않습니다. 원형질체는 도쿄에서 시작합니다."
+    },
+    {
+      "at": {
+        "moment": "start"
+      },
+      "action": "unlockOverlay",
+      "overlay": "lightMask"
+    },
+    {
+      "at": {
+        "tick": 2000
+      },
+      "action": "prompt",
+      "text": "땅 위로 퍼졌습니다. 이제 가지치기를 시작합니다."
+    },
+    {
+      "at": {
+        "moment": "results"
+      },
+      "action": "unlockOverlay",
+      "overlay": "realNetwork"
+    }
   ],
   "success": {
-    "detectors": [{ "id": "physarum.d3", "mode": "final" }],
-    "description": "The network you see joins all 36 towns, its TL_MST, MD_MST and FT fall in the bands built from the paper's Physarum results (1.45 to 2.05, 0.81 to 0.89, 0.78 to 0.98), and at most 1% of it lies over water."
+    "detectors": [
+      {
+        "id": "physarum.d3",
+        "mode": "final"
+      }
+    ],
+    "description": "보이는 네트워크가 36개 마을을 모두 잇고, TL_MST, MD_MST, FT가 논문의 점균 결과로 만든 범위(1.45~2.05, 0.81~0.89, 0.78~0.98) 안에 들며, 물 위에 놓인 부분이 1% 이하입니다."
   },
-  "refs": { "paper.tl": 1.8, "paper.md": 0.85, "paper.ft": 0.96 },
+  "refs": {
+    "paper.tl": 1.8,
+    "paper.md": 0.85,
+    "paper.ft": 0.96
+  },
   "medals": {
-    "bronze": { "label": "Matches JR", "description": "Cost, trip length and fault tolerance all land where the paper's molds did.", "all": [{ "metric": "pass", "op": "==", "value": true }] },
-    "silver": { "label": "Beats JR on 2 of 3", "description": "It lands where the paper's molds did, and the network beats the real rail on two of: cheaper (TL below 1.8), shorter trips (MD below 0.85), tougher (FT above 0.96).", "all": [{ "metric": "pass", "op": "==", "value": true }], "atLeast": { "n": 2, "of": [{ "metric": "net.tl", "op": "<", "value": "paper.tl" }, { "metric": "net.md", "op": "<", "value": "paper.md" }, { "metric": "net.ft", "op": ">", "value": "paper.ft" }] } },
-    "gold": { "label": "Beats JR on all 3", "description": "It lands where the paper's molds did, and the network is cheaper, faster and tougher than the real rail.", "all": [{ "metric": "pass", "op": "==", "value": true }, { "metric": "net.tl", "op": "<", "value": "paper.tl" }, { "metric": "net.md", "op": "<", "value": "paper.md" }, { "metric": "net.ft", "op": ">", "value": "paper.ft" }] }
+    "bronze": {
+      "label": "JR과 비슷",
+      "description": "비용, 이동 거리, 고장 내성이 모두 논문의 점균이 도달한 범위에 들었습니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        }
+      ]
+    },
+    "silver": {
+      "label": "3개 중 2개에서 JR 능가",
+      "description": "논문의 점균이 도달한 범위에 들었고, 네트워크가 실제 철도를 다음 중 두 가지에서 앞섭니다: 더 저렴(TL 1.8 미만), 더 짧은 이동(MD 0.85 미만), 더 튼튼(FT 0.96 초과).",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        }
+      ],
+      "atLeast": {
+        "n": 2,
+        "of": [
+          {
+            "metric": "net.tl",
+            "op": "<",
+            "value": "paper.tl"
+          },
+          {
+            "metric": "net.md",
+            "op": "<",
+            "value": "paper.md"
+          },
+          {
+            "metric": "net.ft",
+            "op": ">",
+            "value": "paper.ft"
+          }
+        ]
+      }
+    },
+    "gold": {
+      "label": "3개 모두에서 JR 능가",
+      "description": "논문의 점균이 도달한 범위에 들었고, 네트워크가 실제 철도보다 저렴하고 빠르고 튼튼합니다.",
+      "all": [
+        {
+          "metric": "pass",
+          "op": "==",
+          "value": true
+        },
+        {
+          "metric": "net.tl",
+          "op": "<",
+          "value": "paper.tl"
+        },
+        {
+          "metric": "net.md",
+          "op": "<",
+          "value": "paper.md"
+        },
+        {
+          "metric": "net.ft",
+          "op": ">",
+          "value": "paper.ft"
+        }
+      ]
+    }
   },
   "card": {
-    "title": "Rules for biologically inspired adaptive network design",
-    "setup": "Tero and colleagues placed 36 oat flakes on agar at the positions of towns around Tokyo, in an arena about 17 cm wide, and started a small plasmodium on Tokyo. Light repels the mold, so they lit the sea and the lakes to keep it on land.",
-    "finding": "The mold first covered much of the land, then thinned out into a network of thick tubes between the oats. After about 26 hours its networks looked strikingly like the real rail network. Measured against the shortest possible network that joins every town (the minimum spanning tree), the rail is about 1.8 times as long and the molds averaged 1.75. Trips through both were about as short: 0.85 of the tree's. The rail stays connected after 96% of single-link failures, the lit molds after about 86%. The team turned the mold's rule into a simple model: tubes that carry more flow get thicker, the rest wither.",
-    "inGame": "Run it and compare. You have three strokes of light with the projector: lay them as mountains and the mold has to route round them. Bronze when your network lands where the paper's molds did; silver and gold when it beats the real rail on two or all three of cost, trip length and fault tolerance.",
+    "title": "생물에서 영감을 얻은 적응형 네트워크 설계 규칙",
+    "setup": "Tero 연구팀은 너비 약 17cm의 판 위 한천에 도쿄 주변 마을 위치마다 귀리 조각 36개를 놓고, 도쿄에서 작은 원형질체를 시작시켰습니다. 빛은 점균을 쫓아내므로 바다와 호수를 빛으로 비춰 육지에만 머물게 했습니다.",
+    "finding": "점균은 처음에 땅 대부분을 덮은 뒤 귀리 사이의 굵은 관 네트워크로 줄어들었습니다. 약 26시간 뒤 그 네트워크는 실제 철도망과 놀랄 만큼 닮았습니다. 모든 마을을 잇는 가장 짧은 네트워크(최소 신장 트리)와 비교하면 철도는 약 1.8배 길고 점균은 평균 1.75배였습니다. 두 네트워크의 이동 거리는 트리의 0.85배로 비슷했습니다. 철도는 단일 구간 고장의 96%에서 연결이 유지되고, 빛을 쬔 점균은 약 86%였습니다. 연구팀은 이 규칙을 간단한 모델로 만들었습니다. 흐름이 많은 관은 굵어지고 나머지는 시듭니다.",
+    "inGame": "실행해서 비교해 보세요. 프로젝터로 빛 세 획을 그을 수 있습니다. 산처럼 놓으면 점균이 돌아가야 합니다. 네트워크가 논문의 점균 범위에 들면 동메달, 비용·이동 거리·고장 내성 중 둘 또는 셋에서 실제 철도를 앞서면 은메달과 금메달입니다.",
     "numbers": [
-      { "label": "Food sources", "value": "36 (Tokyo counts as 7 in the model)", "approximate": false },
-      { "label": "Rail network: cost, trip length, fault tolerance", "value": "about 1.8, 0.85, 0.96", "approximate": true },
-      { "label": "Mold networks (21 runs): cost", "value": "1.75 plus or minus 0.30", "approximate": false },
-      { "label": "Mold networks: trip length", "value": "0.85 plus or minus 0.04", "approximate": false },
-      { "label": "Lit mold networks: fault tolerance", "value": "about 0.86 (14 plus or minus 4% of failures disconnect)", "approximate": true },
-      { "label": "Time to the final network", "value": "about 26 hours", "approximate": true }
+      {
+        "label": "먹이원",
+        "value": "36 (모델에서 도쿄는 7로 셈)",
+        "approximate": false
+      },
+      {
+        "label": "철도망: 비용, 이동 거리, 고장 내성",
+        "value": "약 1.8, 0.85, 0.96",
+        "approximate": true
+      },
+      {
+        "label": "점균 네트워크(21회 실행): 비용",
+        "value": "1.75 ± 0.30",
+        "approximate": false
+      },
+      {
+        "label": "점균 네트워크: 이동 거리",
+        "value": "0.85 ± 0.04",
+        "approximate": false
+      },
+      {
+        "label": "빛을 쬔 점균 네트워크: 고장 내성",
+        "value": "약 0.86 (고장의 14 ± 4%에서 연결이 끊김)",
+        "approximate": true
+      },
+      {
+        "label": "최종 네트워크까지의 시간",
+        "value": "약 26시간",
+        "approximate": true
+      }
     ],
     "citations": [
-      { "text": "Tero A, Takagi S, Saigusa T, Ito K, Bebber DP, Fricker MD, Yumiki K, Kobayashi R, Nakagaki T. Rules for biologically inspired adaptive network design. Science 327:439-442 (2010).", "doi": "10.1126/science.1177894" }
+      {
+        "text": "Tero A, Takagi S, Saigusa T, Ito K, Bebber DP, Fricker MD, Yumiki K, Kobayashi R, Nakagaki T. Rules for biologically inspired adaptive network design. Science 327:439-442 (2010).",
+        "doi": "10.1126/science.1177894"
+      }
     ],
     "illustration": "assets/art/cards/level3.jpg"
   },
-  "unlocks": ["lightProjector", "networkOverlay", "nextLevel"],
-  "vo": { "brief": "L3-BRIEF", "matched": "L3-MATCHED", "beat": "L3-BEAT", "missed": "L3-MISSED" }
+  "unlocks": [
+    "lightProjector",
+    "networkOverlay",
+    "nextLevel"
+  ],
+  "vo": {
+    "brief": "L3-BRIEF",
+    "matched": "L3-MATCHED",
+    "beat": "L3-BEAT",
+    "missed": "L3-MISSED"
+  }
 }

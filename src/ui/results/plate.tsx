@@ -249,7 +249,7 @@ export function planPlate(data: PlateData): PlatePlan {
   wrapText(`Fig. 1. ${data.caption}`, 17, FIG1.w, 'serif').slice(0, 3).forEach((line, i) => t(`caption-${i}`, line, FIG1.x, FIG1.y + PANEL + 36 + i * 23, 17, 'serif', { italic: true }));
 
   // Fig. 2: axes.
-  t('fig2', 'Fig. 2. Your run against the published values', FIG2.x, FIG2.y, 17, 'serif', { italic: true });
+  t('fig2', '그림 2. 발표된 값과 비교한 내 실행', FIG2.x, FIG2.y, 17, 'serif', { italic: true });
   const axes: AxisPlan[] = data.axes.slice(0, 3).map((axis, i) => {
     const y = FIG2.y + 92 + i * AXIS_H;
     const x0 = FIG2.x + 8; const x1 = FIG2.x + FIG2.w - 8;
@@ -291,7 +291,7 @@ export function planPlate(data: PlateData): PlatePlan {
   });
 
   // Paper card.
-  t('paper-head', 'What the scientists found', PAPER.x + 24, PAPER.y + 36, 15, 'mono', { upper: true, ls: 1.6, fill: 'graphite' });
+  t('paper-head', '과학자들이 발견한 것', PAPER.x + 24, PAPER.y + 36, 15, 'mono', { upper: true, ls: 1.6, fill: 'graphite' });
   wrapText(data.finding, 18, PAPER.w - 48, 'serif').slice(0, 3).forEach((line, i) => t(`finding-${i}`, line, PAPER.x + 24, PAPER.y + 66 + i * 25, 18, 'serif'));
   wrapText(data.citation, 13, PAPER.w - 48, 'mono').slice(0, 2).forEach((line, i, arr) => t(`cite-${i}`, line, PAPER.x + 24, PAPER.y + PAPER.h - 14 - (arr.length - 1 - i) * 17, 13, 'mono', { fill: 'graphite' }));
   if (data.footnote) wrapText(data.footnote, 12, PLATE_W - 2 * M, 'mono').slice(0, 1).forEach((line) => t('footnote', line, M, PLATE_H - 32, 12, 'mono', { fill: 'graphite' }));
@@ -359,7 +359,7 @@ function Tile({ t, id }: { t: TilePlan; id: string }) {
         {tile.href && <image href={tile.href} x={x} y={y} width={size} height={size} preserveAspectRatio="none" />}
         {tile.nodes.map((n) => { const [a, b] = tf([n.x, n.y]); return <circle cx={a} cy={b} r={n.big ? 6 : 4.2} fill="#F3EEDF" fill-opacity="0.75" stroke={INK} stroke-width="1.3" />; })}
         <rect x={x + 3} y={y + 4} width={textSize(tile.label, 12, 'mono').w + 9} height={19} rx="2" fill="#F3EEDF" opacity="0.85" />
-        {!tile.href && <text x={x + size / 2} y={y + size / 2 + 5} font-size="13" font-family="'IBM Plex Mono', monospace" text-anchor="middle" fill={GRAPHITE}>not captured</text>}
+        {!tile.href && <text x={x + size / 2} y={y + size / 2 + 5} font-size="13" font-family="'IBM Plex Mono', monospace" text-anchor="middle" fill={GRAPHITE}>캡처되지 않음</text>}
       </g>
       <rect x={x} y={y} width={size} height={size} fill="none" stroke={INK} stroke-width="1" opacity="0.6" />
     </g>

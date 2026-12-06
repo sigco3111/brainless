@@ -55,8 +55,8 @@ export function Loading() {
       <PaperCard index class="bl-ld-label">
         <Tape x="40%" y="-0.7rem" angle={-2} />
         <div class="bl-ld-kicker">
-          <Label>{l.error ? 'Lab notebook: problem' : 'Lab notebook'}</Label>
-          {l.error && <Stamp ink angle={-6}>On hold</Stamp>}
+          <Label>{l.error ? '연구 노트: 문제 발생' : '연구 노트'}</Label>
+          {l.error && <Stamp ink angle={-6}>보류 중</Stamp>}
         </div>
         <div class="bl-ld-title">BRAINLESS</div>
         {l.error ? (
@@ -68,7 +68,7 @@ export function Loading() {
               <div ref={fill} class="bl-ld-fill" style={{ transform: `scaleX(${Math.max(0.02, s)})` }} />
             </div>
             {entryGate.value ? (
-              <div class="bl-ld-enter"><Button onClick={() => { /* the window listener opens the lab */ }}>Enter the lab</Button><span>Sound on</span></div>
+              <div class="bl-ld-enter"><Button onClick={() => { /* the window listener opens the lab */ }}>실험실 입장</Button><span>소리 켜기</span></div>
             ) : (
               <div class="bl-ld-stage"><span>{stageText(l.stage)}</span><span ref={pctEl}>{Math.round(s * 100)}%</span></div>
             )}

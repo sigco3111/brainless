@@ -136,7 +136,7 @@ export function regionBeatMap(map: HighwayMap, token: string): BeatMap {
     outline: polyD(map.geo?.outline ?? [], toSvg, false),
     shores: polyD(map.geo?.shores ?? [], toSvg, false),
     labels: placeLabels(names, tp, hub),
-    ref: { name: 'Roads', tl: r.tl, md: r.md, ft: r.ft, note: 'the real expressways and highways between the same towns (Natural Earth)' },
+    ref: { name: '도로', tl: r.tl, md: r.md, ft: r.ft, note: 'the real expressways and highways between the same towns (Natural Earth)' },
     network: 'road network',
   };
   regionMaps.set(token, bm);

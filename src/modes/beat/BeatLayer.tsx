@@ -124,9 +124,9 @@ function Readout() {
   const linked = largestLinked(edges, bm.towns.length);
   return (
     <div class="bl-bm-readout">
-      <div><Label>Track</Label><span class="bl-bm-val">{Math.round(len * bm.kmPerUnit).toLocaleString('en-US')}<small> km</small></span></div>
-      <div><Label>Cost</Label><span class="bl-bm-val">{edges.length ? (len / bm.mst).toFixed(2) : '0.00'}<small> x the shortest tree</small></span></div>
-      <div><Label>Towns linked</Label><span class={cx('bl-bm-val', linked === bm.towns.length && 'is-done')}>{linked}<small> of {bm.towns.length}</small></span></div>
+      <div><Label>추적</Label><span class="bl-bm-val">{Math.round(len * bm.kmPerUnit).toLocaleString('en-US')}<small> km</small></span></div>
+      <div><Label>비용</Label><span class="bl-bm-val">{edges.length ? (len / bm.mst).toFixed(2) : '0.00'}<small> 배 (최단 트리 대비)</small></span></div>
+      <div><Label>연결된 마을</Label><span class={cx('bl-bm-val', linked === bm.towns.length && 'is-done')}>{linked}<small> of {bm.towns.length}</small></span></div>
     </div>
   );
 }
@@ -157,19 +157,19 @@ function Actions() {
   if (phase === 'sealed') {
     return (
       <div class="bl-bm-actions">
-        <Stamp angle={-6}>Handed in</Stamp>
-        <Button disabled={beat.fastForwarding.value} onClick={fastForward}>Fast forward the mold</Button>
-        <Button quiet onClick={unseal}>Keep drawing</Button>
+        <Stamp angle={-6}>제출함</Stamp>
+        <Button disabled={beat.fastForwarding.value} onClick={fastForward}>점균 빨리 감기</Button>
+        <Button quiet onClick={unseal}>계속 그리기</Button>
       </div>
     );
   }
   return (
     <div class="bl-bm-actions">
-      <Button quiet hotkey="Ctrl Z" disabled={!edges.length} onClick={undo}>Undo</Button>
-      <Button quiet disabled={!edges.length} onClick={clearAll}>Clear</Button>
+      <Button quiet hotkey="Ctrl Z" disabled={!edges.length} onClick={undo}>실행 취소</Button>
+      <Button quiet disabled={!edges.length} onClick={clearAll}>지우기</Button>
       <span class="bl-bm-gap" />
       {!ok && <Pencil class="bl-bm-left">{edges.length ? `${left} ${left === 1 ? 'town is' : 'towns are'} still cut off` : 'every town needs track'}</Pencil>}
-      <Button disabled={!ok || phase !== 'drawing'} onClick={seal}>Hand in my network</Button>
+      <Button disabled={!ok || phase !== 'drawing'} onClick={seal}>내 네트워크 제출</Button>
     </div>
   );
 }
@@ -193,9 +193,9 @@ export function BeatLayer() {
     <div class="bl-bm">
       <div class="bl-bm-page bl-card bl-paper bl-grid" data-beat-page data-beat-map={bm.key}>
         <Tape x="44%" y="-0.7rem" angle={-3} />
-        <div class="bl-bm-head"><Label>Beat the Mold</Label><span class="bl-folio">{bm.title}, {n} towns</span></div>
+        <div class="bl-bm-head"><Label>점균을 이겨라</Label><span class="bl-folio">{bm.title}, {n} towns</span></div>
         <h2 class="bl-h2 bl-bm-title">Draw your {bm.network}</h2>
-        <p class="bl-bm-lede">Click a town, then the next, to lay {bm.token ? 'road' : 'track'}; the pen stays on the last town. Click a line to lift it. Link all {n}, cheaply, with short trips and some spare routes.{bm.token ? ' Hatched ground is sea, lakes, high ground or outside the region: the mold keeps off it.' : ''}</p>
+        <p class="bl-bm-lede">Click a town, then the next, to lay {bm.token ? 'road' : 'track'}; the pen stays on the last town. Click a line to lift it. Link all {n}, cheaply, with short trips and some spare routes.{bm.token ? ' 빗금 친 곳은 바다, 호수, 고지대 또는 지역 밖입니다. 점균은 그곳을 피합니다.' : ''}</p>
         <PenMap />
         <Readout />
         <MoldStatus />

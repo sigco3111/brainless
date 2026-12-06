@@ -41,7 +41,7 @@ export const mode = signal<Mode>('boot');
 export const menuPage = signal<MenuPage>('home');
 
 export interface LoadingState { visible: boolean; frac: number; stage: string; title: string; error: string | null }
-export const loading = signal<LoadingState>({ visible: true, frac: 0, stage: 'fonts', title: 'Preparing the lab', error: null });
+export const loading = signal<LoadingState>({ visible: true, frac: 0, stage: 'fonts', title: '실험실 준비 중', error: null });
 
 /** Guidance card (top left): phase name, one plain-English line, one action. */
 export interface Guidance { phase: string; line: string; action?: { label: string; run: () => void } }

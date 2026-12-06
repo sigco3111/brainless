@@ -9,22 +9,22 @@ export interface CuratedRegion { id: string; name: string; blurb: string; clip?:
 
 /** Curated regions (TECH section 4: 8 to 12 plus a few surprises). Clipped ones fit their outline. */
 export const CURATED: readonly CuratedRegion[] = [
-  { id: 'ohio', name: 'Ohio', clip: 'ohio', blurb: 'Let it design the interstates between Cleveland, Columbus and Cincinnati.', nodes: 16 },
-  { id: 'pennsylvania', name: 'Pennsylvania', clip: 'pennsylvania', blurb: 'Philadelphia to Pittsburgh across the ridges of the Appalachians.', nodes: 16 },
-  { id: 'uk', name: 'Great Britain', clip: 'uk', blurb: 'Adamatzky and Jones grew this one on agar in 2010.' },
-  { id: 'usa', name: 'United States', clip: 'usa', blurb: 'The lower 48: does it find the interstate grid?', nodes: 24 },
-  { id: 'germany', name: 'Germany', clip: 'germany', blurb: 'The Autobahn, bioevaluated (Adamatzky and Schubert 2012).' },
-  { id: 'italy', name: 'Italy', clip: 'italy', blurb: 'A long thin peninsula with a mountain spine.' },
-  { id: 'spain', name: 'Spain', clip: 'spain', blurb: 'A plateau with Madrid at the hub.' },
-  { id: 'france', name: 'France', clip: 'france', blurb: 'Every road leads to Paris. Does every tube?' },
-  { id: 'japan', name: 'Japan (Honshu)', clip: 'japan', blurb: 'Mountains down the middle, cities on the coast.' },
-  { id: 'ireland', name: 'Ireland', clip: 'ireland', blurb: 'A small island with Dublin on the east coast.', nodes: 12 },
-  { id: 'texas', name: 'Texas', clip: 'texas', blurb: 'The Texas Triangle and the empty west.' },
-  { id: 'california', name: 'California', clip: 'california', blurb: 'The Central Valley between two mountain walls.' },
-  { id: 'tokyo-area', name: 'Greater Tokyo', lat: 35.75, lon: 139.75, radiusKm: 110, blurb: 'Back where it all began, at street level.' },
-  { id: 'nile-delta', name: 'The Nile Delta', lat: 30.7, lon: 31.1, radiusKm: 170, blurb: 'Millions of people on a green fan between two deserts.' },
-  { id: 'benelux', name: 'The Low Countries', lat: 51.4, lon: 4.9, radiusKm: 190, blurb: 'The densest city web in Europe.' },
-  { id: 'se-australia', name: 'Southeast Australia', lat: -35.2, lon: 147.5, radiusKm: 650, blurb: 'Sydney, Canberra, Melbourne and the Great Dividing Range.', nodes: 14 },
+  { id: 'ohio', name: 'Ohio', clip: 'ohio', blurb: '클리블랜드, 콜럼버스, 신시내티 사이의 주간 고속도로를 설계하게 해 보세요.', nodes: 16 },
+  { id: 'pennsylvania', name: 'Pennsylvania', clip: 'pennsylvania', blurb: '필라델피아에서 애팔래치아 산등성이를 넘어 피츠버그까지.', nodes: 16 },
+  { id: 'uk', name: '영국', clip: 'uk', blurb: 'Adamatzky와 Jones가 2010년에 한천 위에서 키운 곳입니다.' },
+  { id: 'usa', name: '미국', clip: 'usa', blurb: '본토 48개 주: 주간 고속도로망을 찾아낼까요?', nodes: 24 },
+  { id: 'germany', name: 'Germany', clip: 'germany', blurb: '아우토반, 생물학적으로 평가 (Adamatzky and Schubert 2012).' },
+  { id: 'italy', name: 'Italy', clip: 'italy', blurb: '산맥이 척추처럼 뻗은 길고 가느다란 반도.' },
+  { id: 'spain', name: 'Spain', clip: 'spain', blurb: '마드리드가 중심인 고원.' },
+  { id: 'france', name: 'France', clip: 'france', blurb: '모든 길은 파리로 통합니다. 모든 관도 그럴까요?' },
+  { id: 'japan', name: '일본 (혼슈)', clip: 'japan', blurb: '가운데는 산, 해안에는 도시.' },
+  { id: 'ireland', name: 'Ireland', clip: 'ireland', blurb: '동쪽 해안에 더블린이 있는 작은 섬.', nodes: 12 },
+  { id: 'texas', name: 'Texas', clip: 'texas', blurb: '텍사스 트라이앵글과 텅 빈 서부.' },
+  { id: 'california', name: 'California', clip: 'california', blurb: '두 산맥 벽 사이의 센트럴 밸리.' },
+  { id: 'tokyo-area', name: '광역 도쿄', lat: 35.75, lon: 139.75, radiusKm: 110, blurb: '모든 것이 시작된 곳으로, 거리 높이에서.' },
+  { id: 'nile-delta', name: '나일 삼각주', lat: 30.7, lon: 31.1, radiusKm: 170, blurb: '두 사막 사이 초록 부채꼴 위의 수백만 명.' },
+  { id: 'benelux', name: '저지대 국가', lat: 51.4, lon: 4.9, radiusKm: 190, blurb: '유럽에서 가장 촘촘한 도시 그물.' },
+  { id: 'se-australia', name: '오스트레일리아 남동부', lat: -35.2, lon: 147.5, radiusKm: 650, blurb: '시드니, 캔버라, 멜버른, 그레이트디바이딩산맥.', nodes: 14 },
 ];
 
 /** Deterministic PRNG (mulberry32). */
@@ -67,7 +67,7 @@ export function resolveSpec(world: WorldData, token: string): RegionSpec {
 /** A custom window from the picker, named after the biggest town in it. */
 export function customSpec(world: WorldData, lat: number, lon: number, radiusKm: number): RegionSpec {
   const r = Math.round(radiusKm);
-  let name = 'Open country';
+  let name = '열린 땅';
   for (const c of world.cities) {
     const dLat = c[1] / 1000 - lat; const dLon = (c[0] / 1000 - lon) * Math.cos((lat * Math.PI) / 180);
     if (Math.hypot(dLat, dLon) * 111 < radiusKm * 0.8) { name = `Around ${c[3]}`; break; }

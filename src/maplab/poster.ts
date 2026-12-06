@@ -60,7 +60,7 @@ const yieldFrame = () => new Promise<void>((r) => { window.setTimeout(r, 0); });
 
 export async function renderPoster(p: PosterInput): Promise<Blob> {
   const stage = async (f: number, what: string) => { p.onProgress?.(f, what); await yieldFrame(); };
-  await stage(0.05, 'Setting the type');
+  await stage(0.05, '활자 맞추는 중');
   await Promise.all(['700 120px Literata', '400 60px Literata', 'italic 400 60px Literata', '500 52px "IBM Plex Mono"'].map((f) => document.fonts.load(f).catch(() => null)));
   const c = document.createElement('canvas');
   c.width = POSTER_W; c.height = POSTER_H;
@@ -76,14 +76,14 @@ export async function renderPoster(p: PosterInput): Promise<Blob> {
   // header
   g.fillStyle = INK; g.textBaseline = 'alphabetic';
   g.font = '500 52px "IBM Plex Mono"';
-  g.fillText('PLATE 1  .  PHYSARUM POLYCEPHALUM', M, M + 40);
+  g.fillText('플레이트 1 . PHYSARUM POLYCEPHALUM', M, M + 40);
   g.font = '700 150px Literata';
   g.fillText(p.map.title, M, M + 230, POSTER_W - 2 * M);
   g.font = 'italic 400 64px Literata';
   g.fillStyle = 'rgba(31, 42, 68, 0.8)';
   g.fillText(`A transport network grown by a brainless slime mold between ${p.map.nodes.length} towns`, M, M + 330, POSTER_W - 2 * M);
 
-  await stage(0.2, 'Pouring the agar');
+  await stage(0.2, '한천 붓는 중');
   // the plate
   const S = POSTER_W - 2 * M; const top = M + 420;
   const cxp = M + S / 2, cyp = top + S / 2, R = S * 0.5;
@@ -107,7 +107,7 @@ export async function renderPoster(p: PosterInput): Promise<Blob> {
     lines(p.map.geo.outline, 'rgba(243, 238, 223, 0.6)', 7);
   }
   if (p.roads) {
-    await stage(0.35, 'Inking the real roads');
+    await stage(0.35, '실제 도로 잉크 칠하는 중');
     g.strokeStyle = 'rgba(150, 196, 255, 0.85)'; g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round';
     g.setLineDash([26, 18]);
     const roads = smoothGraph(p.map.roads.graph);
@@ -119,7 +119,7 @@ export async function renderPoster(p: PosterInput): Promise<Blob> {
     }
     g.setLineDash([]);
   }
-  await stage(0.5, 'Printing the network');
+  await stage(0.5, '네트워크 인쇄 중');
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   // soft glow, then the network itself through a blur of about one grid cell so its edges are smooth
   const cell = unit / p.w;
@@ -142,17 +142,17 @@ export async function renderPoster(p: PosterInput): Promise<Blob> {
   g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.arc(cxp, cyp, R, 0, Math.PI * 2); g.stroke();
   g.strokeStyle = 'rgba(31, 42, 68, 0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(cxp, cyp, R + 22, 0, Math.PI * 2); g.stroke();
 
-  await stage(0.7, 'Writing the caption');
+  await stage(0.7, '설명 쓰는 중');
   // caption
   let y = top + S + 170;
   g.fillStyle = INK; g.font = '700 70px Literata';
-  g.fillText('Figure 1.', M, y);
+  g.fillText('그림 1.', M, y);
   g.font = '700 70px Literata';
   const s = p.score;
   const cap = s
     ? `Network at ${Math.floor(s.hours)} sim hours, ${s.reached} of ${s.towns} towns linked. Town links shared with the real roads: ${(s.road * 100).toFixed(0)}%.`
-    : 'Network as grown on the dish.';
-  const lead = g.measureText('Figure 1.').width + 30;
+    : '접시에서 자란 네트워크.';
+  const lead = g.measureText('그림 1.').width + 30;
   g.font = '400 58px Literata';
   g.fillText(cap, M + lead, y, POSTER_W - 2 * M - lead);
   y += 120;
@@ -160,9 +160,9 @@ export async function renderPoster(p: PosterInput): Promise<Blob> {
   const r = p.map.roads.metrics;
   const cols = [M, M + 900, M + 1700, M + 2500];
   const row = (cells: string[], yy: number, alpha = 1) => { g.fillStyle = `rgba(31, 42, 68, ${alpha})`; cells.forEach((t, i) => g.fillText(t, cols[i]!, yy)); };
-  row(['', 'COST (TL)', 'TRAVEL (MD)', 'FAULT TOL. (FT)'], y, 0.6);
-  row([s ? `Mold, hour ${Math.floor(s.hours)}` : 'Slime mold', s ? f2(s.tl) : '-', s ? f2(s.md) : '-', s ? f2(s.ft) : '-'], y + 80);
-  row(['Real roads', f2(r.tl), f2(r.md), f2(r.ft)], y + 160, 0.8);
+  row(['', '비용 (TL)', '이동 (MD)', '고장 내성 (FT)'], y, 0.6);
+  row([s ? `Mold, hour ${Math.floor(s.hours)}` : '점균', s ? f2(s.tl) : '-', s ? f2(s.md) : '-', s ? f2(s.ft) : '-'], y + 80);
+  row(['실제 도로', f2(r.tl), f2(r.md), f2(r.ft)], y + 160, 0.8);
   g.strokeStyle = 'rgba(31, 42, 68, 0.35)'; g.lineWidth = 3;
   g.beginPath(); g.moveTo(M, y + 25); g.lineTo(POSTER_W - M, y + 25); g.stroke();
   if (p.baseline && s) {
@@ -173,7 +173,7 @@ export async function renderPoster(p: PosterInput): Promise<Blob> {
   g.font = '400 40px "IBM Plex Mono"'; g.fillStyle = 'rgba(31, 42, 68, 0.7)';
   const date = new Date().toISOString().slice(0, 10);
   g.fillText(`Grown in BRAINLESS, ${date}. Cost and travel are relative to the minimum spanning tree (Tero et al. 2010, Science).`, M, POSTER_H - M - 60, POSTER_W - 2 * M);
-  g.fillText('Towns: GeoNames (CC BY 4.0). Land, lakes and roads: Natural Earth. Elevation: AWS Terrain Tiles.', M, POSTER_H - M, POSTER_W - 2 * M);
-  await stage(0.8, 'Saving the plate');
+  g.fillText('마을: GeoNames (CC BY 4.0). 육지, 호수, 도로: Natural Earth. 고도: AWS Terrain Tiles.', M, POSTER_H - M, POSTER_W - 2 * M);
+  await stage(0.8, '플레이트 저장 중');
   return await new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('poster: PNG encode failed'))), 'image/png'));
 }

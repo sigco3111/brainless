@@ -59,7 +59,7 @@ export async function openMapLab(): Promise<void> {
   closePoster();
   mode.value = 'maplab';
   if (!ml.world.value) {
-    ml.busy.value = 'Unrolling the world map';
+    ml.busy.value = '세계 지도를 펼치는 중';
     try { ml.world.value = await loadWorld(); } catch (e) { ml.previewError.value = String(e); }
     ml.busy.value = null;
   }
@@ -141,8 +141,8 @@ function recordFinal(map: HighwayMap, s: Score): void {
   if (!prev || s.road > prev.road) {
     const next = { ...ml.bests.value, [map.id]: { road: s.road, tl: s.tl, md: s.md, ft: s.ft, date: utcDate() } };
     ml.bests.value = next; writeBests(next);
-    showToast(prev ? 'A new personal best for this region.' : 'Day-one network recorded as your best for this region.');
-  } else showToast('Day-one network recorded. Your best for this region still stands.');
+    showToast(prev ? '이 지역의 새 개인 최고 기록입니다.' : '첫날 네트워크가 이 지역의 최고 기록으로 저장되었습니다.');
+  } else showToast('첫날 네트워크가 저장되었습니다. 이 지역의 최고 기록은 그대로입니다.');
 }
 onDishFrame((l, dt) => {
   if (mode.value !== 'mapgrow' || !ml.map.value) return;
@@ -204,7 +204,7 @@ export async function exportPoster(): Promise<void> {
   const l = getLook(); const map = ml.map.value;
   if (!l || !map || ml.busy.value) return;
   closePoster();
-  ml.busy.value = 'Printing the poster'; ml.progress.value = 0;
+  ml.busy.value = '포스터 인쇄 중'; ml.progress.value = 0;
   try {
     const [{ renderPoster }, gel] = await Promise.all([import('../../maplab/poster.ts'), l.gelGrid()]);
     const s = ml.live.value ?? await scoreNow(l, map); // the network printed is the one on the dish now
@@ -233,12 +233,12 @@ export function closePoster(): void {
 export async function exportStl(): Promise<void> {
   const l = getLook(); const map = ml.map.value;
   if (!l || !map || ml.busy.value) return;
-  ml.busy.value = 'Milling the relief';
+  ml.busy.value = '릴리프 가공 중';
   try {
     const [{ networkStl, checkStl }, gel] = await Promise.all([import('../../maplab/stl.ts'), l.gelGrid()]);
     const buf = networkStl(gel.grid, gel.w, { towns: map.foodNodes });
     const c = checkStl(buf);
-    if (!c.ok) { showToast('The relief did not close cleanly, so it was not saved.'); return; }
+    if (!c.ok) { showToast('릴리프가 깔끔하게 닫히지 않아 저장하지 않았습니다.'); return; }
     download(new Blob([buf], { type: 'model/stl' }), `brainless-${slug(map.title)}-relief.stl`);
     showToast(`STL saved to your downloads folder: a ${c.size[0].toFixed(0)} by ${c.size[1].toFixed(0)} mm plate, watertight, ready to slice.`);
   } finally { ml.busy.value = null; }

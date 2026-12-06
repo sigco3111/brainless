@@ -43,15 +43,15 @@ export function StressPanel() {
   return (
     <div class="bl-stress bl-card bl-paper bl-enter">
       <div class="bl-stress-head">
-        <Label>Stress test</Label>
-        <Button quiet onClick={() => { hud.stressOpen.value = false; }}>Close</Button>
+        <Label>스트레스 테스트</Label>
+        <Button quiet onClick={() => { hud.stressOpen.value = false; }}>닫기</Button>
       </div>
       <div class="bl-stress-row">
         <div class="bl-stress-stat"><span class="bl-stress-k">FT</span><span class="bl-stress-v">{fmt(s?.ft)}</span></div>
         <div class="bl-stress-stat"><span class="bl-stress-k">TL</span><span class="bl-stress-v">{fmt(s?.tl)}</span></div>
-        <div class="bl-stress-stat"><span class="bl-stress-k">Tubes</span><span class="bl-stress-v">{fmt(s?.tubes, 0)}</span></div>
+        <div class="bl-stress-stat"><span class="bl-stress-k">관</span><span class="bl-stress-v">{fmt(s?.tubes, 0)}</span></div>
       </div>
-      <p class="bl-toolcard-note">Fault tolerance and length of the network you can see, against the MST over the oats it has linked. Cut it, salt it or shine light on it, and watch it heal.</p>
+      <p class="bl-toolcard-note">보이는 네트워크의 고장 내성과 길이를, 연결된 귀리에 대한 최소 신장 트리와 비교합니다. 자르거나 소금을 뿌리거나 빛을 비추고 회복하는 모습을 지켜보세요.</p>
       {lines.length > 0 && <ul class="bl-stress-log">{lines.map((l) => <li>{l}</li>)}</ul>}
     </div>
   );

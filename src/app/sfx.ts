@@ -27,7 +27,7 @@ export function timelapseCue(): void { if (!playOneShot('timelapse')) uiSound('t
 
 /** Discoveries: the culture reaches a new phase for the first time on this dish. */
 const seenPhases = new Set<string>();
-const DISCOVERY: Record<string, 'chime' | 'stinger'> = { 'LINKING FOOD': 'chime', NETWORK: 'stinger', SCLEROTIUM: 'chime', REVIVING: 'chime' };
+const DISCOVERY: Record<string, 'chime' | 'stinger'> = { '먹이 연결 중': 'chime', NETWORK: 'stinger', SCLEROTIUM: 'chime', REVIVING: 'chime' };
 function discovery(kind: 'chime' | 'stinger'): void {
   if (kind === 'stinger') { if (!stinger('stinger-discovery')) playOneShot('discovery-chime'); }
   else playOneShot('discovery-chime', { gainDb: -2 });

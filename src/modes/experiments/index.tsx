@@ -37,7 +37,7 @@ interface ExpSpec {
 /** How the maze describes the tweezers: they carry the food blocks, not oats. */
 const MAZE_TRAY = {
   verbs: { tweezers: 'set a food block down on a glowing exit' },
-  tips: { tweezers: 'Lift an agar block of ground oats and set it on an exit of the maze. It snaps into place when you are close.' },
+  tips: { tweezers: '간 귀리 한천 블록을 들어 미로의 출구에 놓으세요. 가까이 가면 제자리에 딱 붙습니다.' },
 } as const;
 
 /** Tokyo's projector: a budget of light the player lays as mountains (docs/AGENCY.md). */
@@ -111,7 +111,7 @@ async function onStart(expId: string, look: Look): Promise<void> {
   current = run;
   trayConfig.value = { pills: spec.pills, ...(spec.kind === 'maze' ? MAZE_TRAY : spec.kind === 'tokyo' ? TOKYO_TRAY : spec.kind === 'highways' ? HIGHWAY_TRAY : { verbs: {}, tips: {} }) };
   hud.speed.value = 'pause';
-  hud.guidanceOverride.value = { phase: 'PREPARING', line: 'Setting out the dish for the experiment.' };
+  hud.guidanceOverride.value = { phase: 'PREPARING', line: '실험용 접시를 준비하는 중입니다.' };
   await run.prepare();
   if (current !== run) return;
   flow.value = { ...flow.value, phase: 'brief', expId, rec: null };
@@ -149,7 +149,7 @@ function done(expId: string, level: LevelDef, rec: RunRecord): void {
   flow.value = { ...flow.value, phase: 'results', rec };
   const next = ORDER[ORDER.indexOf(expId) + 1];
   const data = buildPlate(level, rec, currentMap);
-  hud.guidanceOverride.value = { phase: rec.medal ? 'RESULTS' : 'NOT YET', line: rec.medal ? `${level.medals[rec.medal].label}. The plate is open on the bench.` : 'The plate is open on the bench. Try the run again.' };
+  hud.guidanceOverride.value = { phase: rec.medal ? 'RESULTS' : '아직 아님', line: rec.medal ? `${level.medals[rec.medal].label}. The plate is open on the bench.` : '플레이트가 실험대에 펼쳐져 있습니다. 다시 실행해 보세요.' };
   resultsSlot.value = (
     <ResultsView data={data} level={level} medal={rec.medal} reaction={reactionFor(rec.medal, level.id, rec.metrics)}
       next={next && rec.medal ? () => void startExperiment(next) : null}

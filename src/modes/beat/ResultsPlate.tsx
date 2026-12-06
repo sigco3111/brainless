@@ -26,18 +26,18 @@ function Axis(p: { id: MetricId; you: number; mold: number; rail: number; railNa
       <svg viewBox="0 0 600 64" class="bl-bm-axis-svg" aria-hidden="true">
         <line x1={X0} y1="30" x2={X1} y2="30" class="bl-bm-ax" />
         {ticks.map((t) => <g><line x1={x(t)} y1="25" x2={x(t)} y2="35" class="bl-bm-ax" /><text x={x(t)} y="56" class="bl-bm-tick">{t.toFixed(2)}</text></g>)}
-        <text x={m.better === 'low' ? X0 : X1} y="12" class={cx('bl-bm-better', m.better === 'high' && 'is-right')}>better</text>
+        <text x={m.better === 'low' ? X0 : X1} y="12" class={cx('bl-bm-better', m.better === 'high' && 'is-right')}>더 좋음</text>
         <path d={m.better === 'low' ? `M${X0 + 52} 8 l-8 0` : `M${X1 - 52} 8 l8 0`} class="bl-bm-ax" />
         {Number.isFinite(p.rail) && <path d={`M${x(p.rail)} 21 l8 9 l-8 9 l-8 -9 Z`} class="bl-bm-dia" />}
         {Number.isFinite(p.mold) && <circle cx={x(p.mold)} cy="30" r="8" class="bl-bm-dot-mold" />}
         {Number.isFinite(p.you) && <circle cx={x(p.you)} cy="30" r="7" class="bl-bm-dot-you" />}
       </svg>
       <div class="bl-bm-axis-vals">
-        <span><i class="bl-bm-k is-you" />You <b data-you={p.id}>{fmt(p.you)}</b></span>
-        <span><i class="bl-bm-k is-mold" />Mold <b data-mold={p.id}>{fmt(p.mold)}</b></span>
+        <span><i class="bl-bm-k is-you" />나 <b data-you={p.id}>{fmt(p.you)}</b></span>
+        <span><i class="bl-bm-k is-mold" />점균 <b data-mold={p.id}>{fmt(p.mold)}</b></span>
         <span><i class="bl-bm-k is-rail" />{p.railName} {fmt(p.rail)}</span>
-        {p.win ? <Pencil class="bl-bm-mark">you win</Pencil> : p.tie ? <Pencil class="bl-bm-mark">tie</Pencil> : null}
-        {p.best && <Pencil class="bl-bm-mark is-best">new best</Pencil>}
+        {p.win ? <Pencil class="bl-bm-mark">내가 이김</Pencil> : p.tie ? <Pencil class="bl-bm-mark">무승부</Pencil> : null}
+        {p.best && <Pencil class="bl-bm-mark is-best">신기록</Pencil>}
       </div>
     </div>
   );
@@ -53,14 +53,14 @@ export function ResultsPlate(p: { r: BeatResult }) {
       <Tape x="calc(92% - 4rem)" y="-0.6rem" angle={3} />
       <div class="bl-bm-plate-head">
         <div>
-          <Label>Beat the Mold, plate 1</Label>
+          <Label>점균을 이겨라, 플레이트 1</Label>
           <h2 class="bl-h2">{bm.title}: you against the mold</h2>
         </div>
         <Stamp angle={-7} class="bl-bm-verdict">{p.r.verdict}</Stamp>
       </div>
       <div class="bl-bm-figs">
-        <MapFigure id="bl-bm-fig-you" bm={bm} kind="you" edges={edges} title="A. Your network" caption={`${km(trackLength(edges, bm.towns))} of straight ${bm.token ? 'road' : 'track'}, ${edges.length} links`} />
-        <MapFigure id="bl-bm-fig-mold" bm={bm} kind="mold" graph={mold.graph} title="B. The mold, hour 26" caption={`${km(mold.score.totalLength)} of tube, ${mold.reached} of ${n} towns joined`} />
+        <MapFigure id="bl-bm-fig-you" bm={bm} kind="you" edges={edges} title="A. 내 네트워크" caption={`${km(trackLength(edges, bm.towns))} of straight ${bm.token ? 'road' : 'track'}, ${edges.length} links`} />
+        <MapFigure id="bl-bm-fig-mold" bm={bm} kind="mold" graph={mold.graph} title="B. 점균, 26시간째" caption={`${km(mold.score.totalLength)} of tube, ${mold.reached} of ${n} towns joined`} />
       </div>
       <div class="bl-bm-axes">
         {METRICS.map((m) => (
@@ -71,10 +71,10 @@ export function ResultsPlate(p: { r: BeatResult }) {
         <Pencil class="bl-bm-bests">
           Your bests over {bests.runs} {bests.runs === 1 ? 'try' : 'tries'}: cost {fmt(bests.tl ?? NaN)}, travel {fmt(bests.md ?? NaN)}, fault tolerance {fmt(bests.ft ?? NaN)}, most wins {bests.wins ?? 0} of 3
         </Pencil>
-        <p class="bl-bm-cite">All three are measured against the shortest tree through the same towns (Tero et al. 2010, Science). The diamond is {rail.note}. The mold is read off its visible tubes at hour 26, as the Tokyo experiment does.{bm.token ? ' Your bests are kept for this region.' : ''}</p>
+        <p class="bl-bm-cite">All three are measured against the shortest tree through the same towns (Tero et al. 2010, Science). The diamond is {rail.note}. The mold is read off its visible tubes at hour 26, as the Tokyo experiment does.{bm.token ? ' 최고 기록은 이 지역별로 저장됩니다.' : ''}</p>
         <div class="bl-bm-plate-actions">
-          <Button onClick={() => void startBeat(bm.token)}>Draw again</Button>
-          <Button quiet hotkey="Esc" onClick={() => goToMenu()}>Back to the notebook</Button>
+          <Button onClick={() => void startBeat(bm.token)}>다시 그리기</Button>
+          <Button quiet hotkey="Esc" onClick={() => goToMenu()}>노트로 돌아가기</Button>
         </div>
       </div>
     </div>

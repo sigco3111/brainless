@@ -14,9 +14,9 @@ export const TOWNS: readonly Point[] = TOKYO.nodes.map((n) => ({ x: n.x, y: n.y 
 export const TOWN_MST = mstLength(TOWNS);
 
 export const METRICS: readonly { id: MetricId; name: string; short: string; better: 'low' | 'high'; note: string }[] = [
-  { id: 'tl', name: 'Cost', short: 'TL', better: 'low', note: 'track length over the shortest tree' },
-  { id: 'md', name: 'Travel', short: 'MD', better: 'low', note: 'mean trip over the same on the tree' },
-  { id: 'ft', name: 'Fault tolerance', short: 'FT', better: 'high', note: 'share of links you can cut safely' },
+  { id: 'tl', name: '비용', short: 'TL', better: 'low', note: 'track length over the shortest tree' },
+  { id: 'md', name: '이동', short: 'MD', better: 'low', note: 'mean trip over the same on the tree' },
+  { id: 'ft', name: '고장 내성', short: 'FT', better: 'high', note: 'share of links you can cut safely' },
 ];
 
 export const edgeKey = (a: number, b: number): string => (a < b ? `${a}-${b}` : `${b}-${a}`);
@@ -90,8 +90,8 @@ export function compare(you: NetworkMetrics, mold: NetworkMetrics): Comparison {
 
 export function verdict(c: Comparison): string {
   const k = c.wins.length;
-  if (k === 3) return 'You beat the mold on all 3';
-  if (k === 0 && c.ties.length === 0) return 'The mold wins on all 3';
+  if (k === 3) return '3개 모두에서 점균을 이겼습니다';
+  if (k === 0 && c.ties.length === 0) return '3개 모두에서 점균이 이겼습니다';
   return `You beat the mold on ${k} of 3`;
 }
 

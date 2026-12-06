@@ -86,7 +86,7 @@ export class ResultsPanel {
         .bl-results .ref td:first-child { opacity: 0.75; }
         .bl-results .foot { font: 400 11.5px/1.45 'Literata', Georgia, serif; opacity: 0.85; margin: 0 0 10px; }
       </style>
-      <h2>Fig. 2. Your network against the rail</h2>
+      <h2>그림 2. 철도와 비교한 내 네트워크</h2>
       <div class="sub">Kanto, 36 towns. Band: Physarum, mean &#177; SD (paper).</div>`;
     this.svg = el('svg', { viewBox: '0 0 540 300', role: 'img', 'aria-label': 'TL, MD and FT axes' });
     r.appendChild(this.svg);
@@ -98,7 +98,7 @@ export class ResultsPanel {
     ref.className = 'ref';
     ref.innerHTML = `
       <tr><td></td><td>TL</td><td>MD</td><td>FT</td></tr>
-      <tr><td>Kanto rail*</td><td>1.80</td><td>0.85</td><td>0.96</td></tr>
+      <tr><td>간토 철도*</td><td>1.80</td><td>0.85</td><td>0.96</td></tr>
       <tr><td>Physarum</td><td>1.75 &#177; 0.30</td><td>0.85 &#177; 0.04</td><td>0.86 &#177; 0.04</td></tr>`;
     r.appendChild(ref);
     const foot = document.createElement('div');
@@ -107,7 +107,7 @@ export class ResultsPanel {
     r.appendChild(foot);
     const cite = document.createElement('div');
     cite.className = 'cite';
-    cite.innerHTML = `<b>Source.</b> ${citation.replace(/&/g, '&amp;').replace(/</g, '&lt;')}`;
+    cite.innerHTML = `<b>출처.</b> ${citation.replace(/&/g, '&amp;').replace(/</g, '&lt;')}`;
     r.appendChild(cite);
     parent.appendChild(r);
     this.root = r;
@@ -139,11 +139,11 @@ export class ResultsPanel {
     // Legend.
     const ly = top + 3 * rowH - 12;
     el('path', { d: `M 70 ${ly - 7} L 77 ${ly} L 70 ${ly + 7} L 63 ${ly} Z`, fill: PAPER, stroke: INK, 'stroke-width': 1.6 }, s);
-    el('text', { x: 86, y: ly + 4, 'font-family': 'IBM Plex Mono, monospace', 'font-size': 12, fill: INK }, s).textContent = 'Kanto rail (paper)';
+    el('text', { x: 86, y: ly + 4, 'font-family': 'IBM Plex Mono, monospace', 'font-size': 12, fill: INK }, s).textContent = '간토 철도 (논문)';
     el('circle', { cx: 252, cy: ly, r: 6.5, fill: ACCENT, stroke: INK, 'stroke-width': 1.2 }, s);
     el('text', { x: 264, y: ly + 4, 'font-family': 'IBM Plex Mono, monospace', 'font-size': 12, fill: INK }, s).textContent = 'your mold';
     el('rect', { x: 368, y: ly - 7, width: 22, height: 14, fill: INK, 'fill-opacity': 0.13 }, s);
-    el('text', { x: 398, y: ly + 4, 'font-family': 'IBM Plex Mono, monospace', 'font-size': 12, fill: INK }, s).textContent = 'Physarum band';
+    el('text', { x: 398, y: ly + 4, 'font-family': 'IBM Plex Mono, monospace', 'font-size': 12, fill: INK }, s).textContent = '점균 범위';
   }
 
   /** Redraws the run dots and the stat cards; null = no extraction yet. */

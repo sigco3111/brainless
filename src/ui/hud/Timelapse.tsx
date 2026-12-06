@@ -37,46 +37,46 @@ export function TimelapseControl(p: { label: string; slug: string; class?: strin
   return (
     <div class={cx('bl-tl', p.class)}>
       {!show && (
-        <Tip text="Squeeze the next few sim hours of this dish into a short video you can keep.">
-          <div class="bl-tl-open bl-card bl-paper"><Button quiet onClick={() => setOpen(true)}>Time-lapse</Button></div>
+        <Tip text="이 접시의 앞으로 몇 시간(시뮬레이션)을 짧은 영상으로 압축해 간직하세요.">
+          <div class="bl-tl-open bl-card bl-paper"><Button quiet onClick={() => setOpen(true)}>타임랩스</Button></div>
         </Tip>
       )}
       {show && (
         <div class="bl-tl-card bl-card bl-paper bl-enter" data-phase={st.phase}>
           <div class="bl-tl-head">
-            <Label>Record a time-lapse</Label>
-            {!busy && <button type="button" class="bl-tl-x" aria-label="Close" onPointerEnter={() => sfx('tick')} onClick={() => { sfx('tap'); setOpen(false); }}>x</button>}
+            <Label>타임랩스 녹화</Label>
+            {!busy && <button type="button" class="bl-tl-x" aria-label="닫기" onPointerEnter={() => sfx('tick')} onClick={() => { sfx('tap'); setOpen(false); }}>x</button>}
           </div>
           {!busy && (
             <>
               <div class="bl-tl-row">
-                <span class="bl-tl-k">Format</span>
+                <span class="bl-tl-k">형식</span>
                 <div class="bl-chips">
-                  <Tip text={mp4 === false ? 'This browser cannot encode H.264 video (WebCodecs), so time-lapses save as GIFs.' : 'H.264 video, 30 frames a second, up to 1920 by 1080. Plays anywhere.'}>
+                  <Tip text={mp4 === false ? '이 브라우저는 H.264 영상(WebCodecs)을 인코딩할 수 없어 타임랩스를 GIF로 저장합니다.' : 'H.264 영상, 초당 30프레임, 최대 1920 x 1080. 어디서나 재생됩니다.'}>
                     <Chip on={format === 'mp4'} disabled={mp4 === false} onClick={() => setFormat('mp4')}>MP4</Chip>
                   </Tip>
-                  <Tip text="An animated GIF, 15 frames a second, about 640 pixels wide. Bigger file, posts anywhere.">
+                  <Tip text="움직이는 GIF, 초당 15프레임, 너비 약 640픽셀. 파일은 크지만 어디에나 올릴 수 있습니다.">
                     <Chip on={format === 'gif'} onClick={() => setFormat('gif')}>GIF</Chip>
                   </Tip>
                 </div>
               </div>
               <div class="bl-tl-row">
-                <span class="bl-tl-k">Length</span>
+                <span class="bl-tl-k">길이</span>
                 <div class="bl-chips">{LENGTHS.map((s) => <Chip on={seconds === s} onClick={() => setSeconds(s)}>{s} s</Chip>)}</div>
               </div>
               <div class="bl-tl-row">
-                <span class="bl-tl-k">Covers</span>
+                <span class="bl-tl-k">범위</span>
                 <div class="bl-chips">{HOURS.map((h) => <Chip on={hours === h} onClick={() => setHours(h)}>{h} h</Chip>)}</div>
               </div>
-              <p class="bl-tl-note">The next {hours} sim hours of this dish, squeezed into {seconds} seconds. The dish runs on its own while it records.{mp4 === false ? ' MP4 is not available in this browser, so it will be a GIF.' : ''}</p>
+              <p class="bl-tl-note">The next {hours} sim hours of this dish, squeezed into {seconds} seconds. The dish runs on its own while it records.{mp4 === false ? ' 이 브라우저에서는 MP4를 쓸 수 없어 GIF로 저장됩니다.' : ''}</p>
               {st.phase === 'done' && (
                 <div class="bl-tl-done">
-                  <span>Saved <b>{st.name}</b> ({mb(st.bytes)}).{st.note ? ` ${st.note}` : ''}</span>
-                  <Button quiet onClick={() => downloadUrl(st.url, st.name)}>Save again</Button>
+                  <span>저장됨 <b>{st.name}</b> ({mb(st.bytes)}).{st.note ? ` ${st.note}` : ''}</span>
+                  <Button quiet onClick={() => downloadUrl(st.url, st.name)}>다시 저장</Button>
                 </div>
               )}
               {st.phase === 'error' && <p class="bl-tl-err">{st.message}</p>}
-              <div class="bl-tl-row is-end"><Button onClick={start}>Record time-lapse</Button></div>
+              <div class="bl-tl-row is-end"><Button onClick={start}>타임랩스 녹화</Button></div>
             </>
           )}
           {busy && (
@@ -87,7 +87,7 @@ export function TimelapseControl(p: { label: string; slug: string; class?: strin
                   : <>Writing the {st.phase === 'encode' ? st.format.toUpperCase() : ''} file{st.phase === 'encode' && st.frac > 0 ? `: ${Math.round(st.frac * 100)}%` : ''}</>}
               </div>
               <div class="bl-tl-bar"><span style={{ width: `${Math.round((st.frac ?? 0) * 100)}%` }} class={cx(st.phase === 'encode' && st.frac === 0 && 'is-wait')} /></div>
-              <div class="bl-tl-row is-end"><Button quiet onClick={() => cancelTimelapse()}>Cancel</Button></div>
+              <div class="bl-tl-row is-end"><Button quiet onClick={() => cancelTimelapse()}>취소</Button></div>
             </>
           )}
         </div>
